@@ -151,21 +151,6 @@
               "location"
             ]
           }
-        },
-        {
-          "name": "set_thermostat_temperature",
-          "description": "Sets the thermostat to a desired temperature.",
-          "parameters": {
-            "type": "OBJECT",
-            "properties": {
-              "temperature": {
-                "type": "NUMBER"
-              }
-            },
-            "required": [
-              "temperature"
-            ]
-          }
         }
       ]
     }
@@ -229,8 +214,7 @@ tools = [
                 "required": ["url"]
             }
         }
-    }
-    // ... остальные инструменты в том же формате
+    },
     {
         "type": "function",
         "function": {
@@ -241,7 +225,7 @@ tools = [
                 "properties": {
                     "query": {"type": "string"},
                     "lang": {"type": "string"},
-                    "max_results": {"type": "integer", "default": 3},
+                    "max_results": {"type": "integer", "default": 3}
                 },
                 "required": ["query"]
             }
@@ -256,7 +240,7 @@ tools = [
                 "type": "object",
                 "properties": {
                     "file_path": {"type": "string"},
-                    "max_chars": {"type": "integer", "default": 10000},
+                    "max_chars": {"type": "integer", "default": 10000}
                 },
                 "required": ["file_path"]
             }
@@ -272,7 +256,7 @@ tools = [
                 "properties": {
                     "file_path": {"type": "string"},
                     "content": {"type": "string"},
-                    "mode": {"type": "string"},
+                    "mode": {"type": "string"}
                 },
                 "required": ["file_path"]
             }
@@ -287,7 +271,7 @@ tools = [
                 "type": "object",
                 "properties": {
                     "message": {"type": "string"},
-                    "repo_path": {"type": "string"},
+                    "repo_path": {"type": "string"}
                 },
                 "required": ["message"]
             }
@@ -302,7 +286,7 @@ tools = [
                 "type": "object",
                 "properties": {
                     "entry": {"type": "string"},
-                    "memory_file": {"type": "string"},
+                    "memory_file": {"type": "string"}
                 },
                 "required": ["entry"]
             }
@@ -318,7 +302,7 @@ tools = [
                 "properties": {
                     "query": {"type": "string"},
                     "memory_file": {"type": "string"},
-                    "limit": {"type": "integer", "default": 3},
+                    "limit": {"type": "integer", "default": 3}
                 },
                 "required": ["query"]
             }
@@ -334,7 +318,7 @@ tools = [
                 "properties": {
                     "to": {"type": "string"},
                     "subject": {"type": "string"},
-                    "body": {"type": "string"},
+                    "body": {"type": "string"}
                 },
                 "required": ["to"]
             }
@@ -351,7 +335,7 @@ tools = [
                     "title": {"type": "string"},
                     "description": {"type": "string"},
                     "priority": {"type": "string"},
-                    "file": {"type": "string"},
+                    "file": {"type": "string"}
                 },
                 "required": ["title"]
             }
@@ -365,7 +349,7 @@ tools = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "text": {"type": "string"},
+                    "text": {"type": "string"}
                 },
                 "required": ["text"]
             }
@@ -379,7 +363,7 @@ tools = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "question": {"type": "string"},
+                    "question": {"type": "string"}
                 },
                 "required": ["question"]
             }
@@ -401,7 +385,8 @@ tools = [
                     "default": 5
                 }
             },
-            "required": ["query", "max_results"]
+            "required": ["query"]
         }
     }
 ]
+\\ остальные инструменты в том же формате

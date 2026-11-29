@@ -8111,3 +8111,6 @@ INFO 2026-11-26 22:40:13,882 autoreload Watching for file changes with StatReloa
 WARNING 2026-11-26 22:44:33,380 log Method Not Allowed: /content-maker/
 INFO 2026-11-26 23:22:42,802 autoreload Watching for file changes with StatReloader
 WARNING 2026-11-26 23:39:23,706 log Method Not Allowed: /content-maker/
+INFO 2026-11-29 23:09:29,508 autoreload Watching for file changes with StatReloader
+WARNING 2026-11-29 23:18:07,448 log Method Not Allowed: /content-maker/
+WARNING 2026-11-29 23:18:07,453 log Method Not Allowed: /generate-image/
