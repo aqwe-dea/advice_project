@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 class CharacterGenerator(BaseGenerator):
     """Генератор персонажей через KIE.ai"""
-    DEFAULT_MODEL = "kling/ai-avatar-pro"
+    DEFAULT_MODEL = "kling/ai-avatar-standard"
     @staticmethod
     def _is_valid_url(url: str) -> bool:
         """Проверка валидности URL"""

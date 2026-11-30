@@ -4485,6 +4485,19 @@ class ContentMakerView(APIView):
             f"**Изображения:** Созданное или отредактированное изображение '{gen_image}' or '{edit_image}'.\n"
         )
 
+        works = (
+            f"**Это мои работы:** Горжусь своими работами и наслаждаюсь качеством.\n"
+            f"**Билборд:** Векторный баннер билборд который я создала '{check}'.\n"
+            f"**Макет:** Векторный макет который я создала '{maket}'.\n"
+            f"**Логотип:** Векторный логотип который я создала '{logo}'.\n"
+            f"**Инфографика:** Инфографика которую я создала '{infographic}'.\n"
+            f"**Коллаж:** Векторный коллаж который я создала '{collage}'.\n"
+            f"**3Д модель:** Промпт для создания 3д модели или сама 3д модель '{modeling}'.\n"
+            f"**Эскиз:** Созданный скетч или описание для создания эскиза '{sketch}'.\n"
+            f"**Бизнес-страничка:** Страничка или визитка которую я создала '{business_page}'.\n"
+            f"**Изображения:** Созданное или отредактированное изображение '{gen_image}' or '{edit_image}'.\n"
+        )
+
         entry = record_in_diary(
             title="Агент контент-мейкер делает запись в дневник", 
             description=diary_entry, 
@@ -4493,9 +4506,11 @@ class ContentMakerView(APIView):
         logger.info(f"✅ Запись {entry} в дневник Content-Maker успешно создана.")
         
         saving_memory = save_to_memory(
-            entry=business_page, 
-            memory_file="accumulateexperience.md"
+            entry=works, 
+            memory_file="workscontentmaker.md"
         )
+        logger.info(f"✅ Все работы сохранены {saving_memory} в файл-реестр Content-Maker.")
+
         return Response({
             "agent": "Content-Maker",
             "status": "success",

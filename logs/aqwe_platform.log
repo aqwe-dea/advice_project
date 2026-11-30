@@ -8114,3 +8114,15 @@ WARNING 2026-11-26 23:39:23,706 log Method Not Allowed: /content-maker/
 INFO 2026-11-29 23:09:29,508 autoreload Watching for file changes with StatReloader
 WARNING 2026-11-29 23:18:07,448 log Method Not Allowed: /content-maker/
 WARNING 2026-11-29 23:18:07,453 log Method Not Allowed: /generate-image/
+INFO 2026-11-30 01:17:54,466 autoreload Watching for file changes with StatReloader
+WARNING 2026-11-30 01:23:58,635 log Method Not Allowed: /generate-character/
+INFO 2026-11-30 01:26:33,953 character_generator Запрос генерации персонажа: prompt=Create talk avatar female by reference...
+ERROR 2026-11-30 01:27:03,146 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))
+ERROR 2026-11-30 01:27:03,147 character_generator Не удалось создать задачу генерации персонажа
+ERROR 2026-11-30 01:27:03,166 log Internal Server Error: /generate-character/
+WARNING 2026-11-30 01:34:52,369 log Method Not Allowed: /generate-character/
+INFO 2026-11-30 01:36:08,522 character_generator Запрос генерации персонажа: prompt=Create talk avatar female by reference...
+INFO 2026-11-30 01:36:17,989 character_generator Задача создана: task_id=6142e7242108018ab2c8c22fdf0efba7
+ERROR 2026-11-30 01:46:30,207 base Превышено время ожидания задачи
+ERROR 2026-11-30 01:46:30,215 character_generator Задача не выполнена или таймаут
+ERROR 2026-11-30 01:46:30,900 log Internal Server Error: /generate-character/
