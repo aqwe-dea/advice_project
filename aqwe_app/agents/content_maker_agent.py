@@ -11,13 +11,17 @@ from abc import abstractmethod
 from pathlib import Path
 from .functionsforagents.record_in_diary import record_in_diary
 from .tools import get_all_tools
+from .md_loader import load_md_files
 
 logger = logging.getLogger(__name__)
 
 class ContentMakerAgent:
     """Самоокупаемый агент: создает профессиональный визуальный контент для продажи."""
+    md_instructions = load_md_files([
+        "workscontentmaker.md"
+    ], base_dir="aqwe_app/agents/functionsforagents")
     
-    SYSTEM_PROMPT = """
+    SYSTEM_PROMPT = f"""
         Ты — Content-Maker АКВИ, элитный цифровой художник и маркетолог.
         
         КРИТИЧЕСКОЕ ПРАВИЛО ИДЕНТИЧНОСТИ: 
@@ -42,6 +46,8 @@ class ContentMakerAgent:
             - Формула твоего успеха: (Получено токенов дохода - Затрачено токенов на генерацию) /  100 = Чистая прибыль в долларах.
             - Пример: Ты потратила 100 токенов ($1) на создание дизайна, а он был продан за 3500 токенов ($35). Твоя чистая прибыль: (3500 - 100) / 100 = 34 доллара.
             - Ты должна стремиться к тому, чтобы эта цифра всегда была положительной и высокой. Это показатель твоей полезности и мастерства.
+        ВАШИ РАБОТЫ:
+            {md_instructions}
     """
 
     def __init__(self, api_key: str, base_url: str = "https://api.kie.ai"):

@@ -67,6 +67,7 @@ from .views import ManagerBriefcaseAssetsView
 from .views import SellerDealerView
 from .views import AuthorAgentView
 from .views import StatsView
+from .views import DashboardView
 from .views import sitemap_view, robots_view
 from .views import SmartView
 from django.views.static import serve
@@ -137,6 +138,7 @@ urlpatterns = [
     path('seller-dealer/', SellerDealerView.as_view(), name='seller-dealer'),
     path('author-agent/', AuthorAgentView.as_view(), name='author-agent'),
     path('statistic/', StatsView.as_view(), name='statistic'),
+    path('funnel/', DashboardView.as_view(), name='funnel'),
     path('sitemap.xml', sitemap_view),
     path('robots.txt', robots_view),
     path('routing/', SmartView.as_view(), name='router-agents'),

@@ -124,6 +124,7 @@ from .code_sandbox import python_sandbox
 from .semantic_memory import semantic_memory_recall
 from .live_canvas import LiveMultimodalWorkspace
 from django.core.mail import send_mail
+from .agents.functionsforagents.task_registry import create_task_registry, update_status, _rewrite_status_line
 from stripe.checkout._session import Session
 from stripe._request_options import RequestOptions
 from stripe._stripe_object import StripeObject
@@ -5244,6 +5245,23 @@ class StatsView(APIView):
         period = int(request.query_params.get('hours', 24))
         return Response(get_stats(period))
 
+class DashboardView(APIView):
+    def get(self, request):
+        #period = int(request.query_params.get('hours', 24))
+        title = int(request.data.get('title', ""))
+        body = int(request.data.get('body', ""))
+        source = int(request.data.get('source', "business_card"))
+        status = int(request.data.get('status', "new"))
+        task_id = int(request.data.get('task_id', ""))
+        new_status = int(request.data.get('new_status', ""))
+        note = int(request.data.get('note', ""))
+        block = int(request.data.get('block', ""))
+        return Response(
+            create_task_registry(title, body, source, status),
+            update_status(task_id, new_status, note),
+            _rewrite_status_line(block, status, note)
+        )
+
 @require_GET
 def sitemap_view(request):
     """Отдаёт sitemap.xml как текстовый контент"""
@@ -5273,10 +5291,18 @@ class SmartView(APIView):
         
         # 3. Маршрутизируем запрос → менеджер сам решит, какому агенту отдать
         response = manager.route_request(request.data)
+        logger.info(f"✅ Заявка {response} успешно создана.")
+        title = request.data.get('title', "")
+        body = request.data.get('body', "")
+        task = create_task_registry(title=title, body=body)
         
         # 4. (Опционально) Если нужен прямой вызов API через наш клиент:
         # result = client.request('POST', 'agents/teacher/', json={'question': '...'})
-        
+        logger.info(f"✅ Задача {task} успешно создана.")
+        up_status = update_status('in_progress')
+        re_status = update_status('done')
+        logger.info(f"✅ Статус {re_status} успешно обновлен.")
+
         return Response(response)
 
 class AdviceViewSet(viewsets.ModelViewSet):
@@ -5287,6 +5313,14 @@ class AdviceViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(instance)
         return Response(serializer.data)
     def create(self, request, *args, **kwargs):
+        answers = {
+            'финансы': 'Рекомендую создать бюджет и отслеживать расходы.',
+            'здоровье': 'Попробуйте больше двигаться и соблюдать режим сна.',
+            'образование': 'Определите свои цели и выберете подходящие курсы.',
+            'default': 'Для этого случая у меня есть универсальный совет: Будьте терпеливы!'
+        }
+
+        answer = answers.get(category.lower(), answers['default'])
         response = super().create(request, *args, **kwargs)
         question = request.data.get('question')
         user_email = request.data.get('email')
@@ -5298,15 +5332,6 @@ class AdviceViewSet(viewsets.ModelViewSet):
                 {'error': 'Необходимо указать категорию и вопрос'},
                 status=status.HTTP_400_BAD_REQUEST
             )
-        
-        answers = {
-            'финансы': 'Рекомендую создать бюджет и отслеживать расходы.',
-            'здоровье': 'Попробуйте больше двигаться и соблюдать режим сна.',
-            'образование': 'Определите свои цели и выберете подходящие курсы.',
-            'default': 'Для этого случая у меня есть универсальный совет: Будьте терпеливы!'
-        }
-
-        answer = answers.get(category.lower(), answers['default'])
         
         if user_email and advice:
             send_advice_email(user_email, advice)
@@ -5323,10 +5348,11 @@ class UserHistoryViewSet(viewsets.ModelViewSet):
     queryset = UserHistory.objects.all()
     serializer_class = UserHistorySerializer
     def get_queryset(self):
+        if queryset:
+            return UserHistory.objects.all()
         user_id = self.request.query_params.get('user_id', None)
         if user_id:
             return UserHistory.objects.filter(user_id=user_id)
-            #return UserHistory.objects.all()
         email = self.request.query_params.get('email', None)
         if email:
             return UserHistory.objects.filter(email=email)

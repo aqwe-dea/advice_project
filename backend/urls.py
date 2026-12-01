@@ -71,6 +71,7 @@ from aqwe_app.views import ManagerBriefcaseAssetsView
 from aqwe_app.views import SellerDealerView
 from aqwe_app.views import AuthorAgentView
 from aqwe_app.views import StatsView
+from aqwe_app.views import DashboardView
 from aqwe_app.views import sitemap_view, robots_view
 from aqwe_app.views import SmartView
 from drf_yasg.views import get_schema_view
@@ -149,6 +150,7 @@ urlpatterns = [
     path('seller-dealer/', SellerDealerView.as_view(), name='seller-dealer'),
     path('author-agent/', AuthorAgentView.as_view(), name='author-agent'),
     path('statistic/', StatsView.as_view(), name='statistic'),
+    path('funnel/', DashboardView.as_view(), name='funnel'),
     path('sitemap.xml', sitemap_view),
     path('robots.txt', robots_view),
     path('routing/', SmartView.as_view(), name='router-agents'),
