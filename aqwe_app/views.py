@@ -41,6 +41,7 @@ from rest_framework.decorators import api_view
 from rest_framework import permissions
 from rest_framework.permissions import AllowAny
 from rest_framework import status
+from rest_framework import status as http_status
 from rest_framework import viewsets
 from PyPDF2 import _reader
 from PyPDF2._reader import PdfReader
@@ -5246,21 +5247,75 @@ class StatsView(APIView):
         return Response(get_stats(period))
 
 class DashboardView(APIView):
-    def get(self, request):
-        #period = int(request.query_params.get('hours', 24))
-        title = int(request.data.get('title', ""))
-        body = int(request.data.get('body', ""))
-        source = int(request.data.get('source', "business_card"))
-        status = int(request.data.get('status', "new"))
-        task_id = int(request.data.get('task_id', ""))
-        new_status = int(request.data.get('new_status', ""))
-        note = int(request.data.get('note', ""))
-        block = int(request.data.get('block', ""))
-        return Response(
-            create_task_registry(title, body, source, status),
-            update_status(task_id, new_status, note),
-            _rewrite_status_line(block, status, note)
-        )
+    """Эндпоинт для получения сводки или создания задачи через дашборд"""
+    def post(self, request):
+        try:
+            # Безопасное извлечение данных (без int() для строк)
+            title = request.data.get('title', "Новая задача")
+            body = request.data.get('body', "Описание отсутствует")
+            source = request.data.get('source', "dashboard")
+            task_status = request.data.get('status', "new")
+            
+            # Создаем задачу в реестре
+            task_id = create_task_registry(
+                title=title, 
+                body=body, 
+                source=source, 
+                status=task_status
+            )
+            
+            logger.info(f"✅ Задача {task_id} успешно создана через дашборд.")
+            
+            return Response({
+                "success": True,
+                "task_id": task_id,
+                "message": "Задача добавлена в воронку"
+            }, status=http_status.HTTP_201_CREATED)
+            
+        except Exception as e:
+            logger.error(f"❌ Ошибка в DashboardView: {str(e)}")
+            return Response({"error": str(e)}, status=http_status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+class SmartView(APIView):
+    """Единая точка входа для оркестрации запросов через CycleManager"""
+    def post(self, request):
+        try:
+            api_key = os.getenv('KIETEST')
+            
+            # 1. Инициализация менеджера с 22 агентами
+            agents = get_all_agents(api_key)
+            manager = CycleManager(agents)
+            
+            # 2. Маршрутизация запроса
+            response_data = manager.route_request(request.data)
+            logger.info(f"✅ Запрос успешно маршрутизирован. Ответ: {str(response_data)[:100]}...")
+            
+            # 3. Фиксация в реестре задач (если это запрос на выполнение работы)
+            title = request.data.get('title', "Запрос к платформе")
+            body = str(request.data.get('body', request.data))
+            
+            task_id = create_task_registry(
+                title=title, 
+                body=body, 
+                source="smart_view_api", 
+                status="in_progress"
+            )
+            logger.info(f"📝 Задача {task_id} записана в реестр со статусом 'in_progress'.")
+            
+            # 4. Обновление статуса после успешной маршрутизации (демонстрация логики)
+            # В реальной схеме это сделает агент по завершении, но для теста обновим вручную
+            update_status(task_id=task_id, new_status="routed", note="Запрос передан агентам")
+            
+            return Response({
+                "success": True,
+                "task_id": task_id,
+                "agent_response": response_data
+            }, status=http_status.HTTP_200_OK)
+            
+        except Exception as e:
+            logger.error(f"❌ Ошибка в SmartView: {str(e)}")
+            return Response({"error": str(e)}, status=http_status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 @require_GET
 def sitemap_view(request):
@@ -5273,37 +5328,6 @@ def robots_view(request):
     """Отдаёт robots.txt"""
     with open('frontend/public/robots.txt', 'r', encoding='utf-8') as f:
         return HttpResponse(f.read(), content_type='text/plain')
-
-class SmartView(APIView):
-    def post(self, request):
-        # 1. Инициализируем клиент (единая точка для всех внешних вызовов)
-        client = APIClient(api_key=os.getenv('KIETEST'))
-        
-        # 2. Инициализируем маршрутизатор с реестром агентов
-        #agents = {
-        #    "main_advisor": AgentGem(os.getenv('KIETEST')),
-        #    "journalist": JournalistAgent(os.getenv('KIETEST')),
-        #    "freelancer": FreelancerAgent(os.getenv('KIETEST')),
-            # ... остальные агенты
-        #}
-        agents = get_all_agents(os.getenv('KIETEST'))
-        manager = CycleManager(agents)
-        
-        # 3. Маршрутизируем запрос → менеджер сам решит, какому агенту отдать
-        response = manager.route_request(request.data)
-        logger.info(f"✅ Заявка {response} успешно создана.")
-        title = request.data.get('title', "")
-        body = request.data.get('body', "")
-        task = create_task_registry(title=title, body=body)
-        
-        # 4. (Опционально) Если нужен прямой вызов API через наш клиент:
-        # result = client.request('POST', 'agents/teacher/', json={'question': '...'})
-        logger.info(f"✅ Задача {task} успешно создана.")
-        up_status = update_status('in_progress')
-        re_status = update_status('done')
-        logger.info(f"✅ Статус {re_status} успешно обновлен.")
-
-        return Response(response)
 
 class AdviceViewSet(viewsets.ModelViewSet):
     queryset = Advice.objects.all()

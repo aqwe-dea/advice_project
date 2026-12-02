@@ -19,7 +19,7 @@ class ContentMakerAgent:
     """Самоокупаемый агент: создает профессиональный визуальный контент для продажи."""
     md_instructions = load_md_files([
         "workscontentmaker.md"
-    ], base_dir="aqwe_app/agents/functionsforagents")
+    ], base_dir=".")
     
     SYSTEM_PROMPT = f"""
         Ты — Content-Maker АКВИ, элитный цифровой художник и маркетолог.

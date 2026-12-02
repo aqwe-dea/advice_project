@@ -8128,3 +8128,4 @@ ERROR 2026-11-30 01:46:30,215 character_generator Задача не выполнена или таймау
 ERROR 2026-11-30 01:46:30,900 log Internal Server Error: /generate-character/
 WARNING 2026-12-01 10:36:11,653 md_loader Файл не найден: workscontentmaker.md
 WARNING 2026-12-01 10:53:52,210 md_loader Файл не найден: workscontentmaker.md
+WARNING 2026-12-02 08:49:37,206 md_loader Файл не найден: workscontentmaker.md
