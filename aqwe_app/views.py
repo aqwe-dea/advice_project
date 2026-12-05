@@ -3604,7 +3604,7 @@ class AgentGemView(APIView):
         diagnostic = agent.self_assess()
         description_agent = get_description_agent("Leadership-Gem")
         #report = self.project_inspect_and_verify()
-        artifact = self.canvas(user_id)
+        #artifact = self.canvas(user_id) function live_canvas on 100% worked may used
         design_project = agent._make_design_project(space_type, style, requirements)
         budget = agent._keeper_budget_family(income, expenses, goals)
         health = agent._nutritious_ingredient_health(ingredients, health_goal)
@@ -3641,15 +3641,12 @@ class AgentGemView(APIView):
             'family': budget,
             'nutritious': health,
             'diary': entry,
-            #'art': creativy_art,
             'issue_agent': issue,
             #'finding': file_finded,
             #'memory': check_memory,
-            'description_agent': description_agent,
+            'description_agent': description_agent
             #'report': report
-            "canvas": artifact
-            #"canvas": json.loads(canvas.render_canvas())
-            #"result_creativy": creativy
+            #"canvas": artifact
             #'tavily': results_tavily, 
             #'serper': results_serper, 
             #'websearch': results_websearch,
@@ -3676,9 +3673,9 @@ class AgentGemView(APIView):
         creativity = workspace.create_artifact(
             artifact_type="image",
             prompt="""Create an architectural photograph based on this design plan description:
-                (Architectural interior photography of a 25 sqm "Soft Cyber-Loft: Lavender")
+                (Architectural interior photography of a 24 sqm "Soft Cyber-Loft: Lavender")
                 #### 2.3. Engineering Details for Furniture and Custom Solutions by Zone
-                1. **Zone 1: High-Tech Coding & Research Lab (~7.4 m²)**
+                1. **Zone 1: High-Tech Coding & Research Lab (~6.0 m²)**
                 * **Smart Desk:** L-shaped frame powered by two synchronized electric 
                 motors (adjustable height from **650 to 1250 mm** for alternating between 
                 sitting and standing; 120 kg load capacity; 4-position memory). The 28 mm thick 
@@ -3696,7 +3693,7 @@ class AgentGemView(APIView):
                 (*Full Spectrum 3800K*—emitting a soft, eye-safe pinkish glow) 
                 alongside smart planters. *Lechuza / Xiaomi Smart Planter* 
                 with substrate moisture sensors.
-                2. **Zone 2: "Cloud of Tenderness" Bedroom (~8.0 m²)**
+                2. **Zone 2: "Cloud of Tenderness" Bedroom (~6.0 m²)**
                 * **"Floating" Bed Design:** Sleeping area $1600 times 2000 text{ mm}$ (the 
                 bed frame, upholstered in lavender-colored velour, 
                 measures $1720 times 2120 text{ mm}$). The supporting metal 
@@ -3724,7 +3721,7 @@ class AgentGemView(APIView):
                 polygonal heart ($900 times 800 text{ mm}$) made of matte pink acrylic. 
                 It is mounted on standoffs and features contour backlighting; 
                 it also functions as a diffuser, helping to dampen room echoes.
-                4. **Zone 4: Entrance Area and High-Tech Wardrobe (~4.6 m², including the hallway)**
+                4. **Zone 4: Entrance Area and High-Tech Wardrobe (~6.0 m², including the hallway)**
                 * **Ombré Wardrobe:** Four sleek, floor-to-ceiling door panels—designed 
                 without a baseboard or top gap (using a 10 mm shadow-gap profile)—equipped 
                 with *Blum Tip-On* mechanisms. The panels were spray-painted 
@@ -3798,7 +3795,14 @@ class AgentGemView(APIView):
                 finished with a protective matte polyurethane varnish 
                 (allowing for easy dust removal).
             """,
-            generator="ImageGenerator"
+            generator="ImageGenerator",
+            image_urls=[],
+            video_urls=[],
+            audio_urls=[], 
+            file_urls=[],
+            link_urls=[],
+            input_urls=[],
+            character_ids=[]
         )
     
         workspace.render_canvas()

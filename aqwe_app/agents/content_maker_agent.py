@@ -179,7 +179,7 @@ class ContentMakerAgent:
         
         try:
             response = requests.post(
-                f"{self.base_url}/gemini/v1/models/gemini-4-argon:generateContent",
+                f"{self.base_url}/gemini/v1/models/gemini-4-carbon:generateContent",
                 headers={
                     "Authorization": f"Bearer {self.api_key}", 
                     "Content-Type": "application/json"
@@ -264,7 +264,7 @@ class ContentMakerAgent:
         
         try:
             response = requests.post(
-                f"{self.base_url}/gemini/v1/models/gemini-4-hydrogen:generateContent",
+                f"{self.base_url}/gemini/v1/models/gemini-4-argon:generateContent",
                 headers={
                     "Authorization": f"Bearer {self.api_key}", 
                     "Content-Type": "application/json"
@@ -481,7 +481,7 @@ class ContentMakerAgent:
                 gemini_tools = [{"functionDeclarations": function_declarations}]
 
         response = requests.post(
-            f"{self.base_url}/gemini/v1/models/gemini-4-neon:generateContent",
+            f"{self.base_url}/gemini/v1/models/gemini-4-hydrogen:generateContent",
             headers={
                 "Authorization": f"Bearer {self.api_key}", 
                 "Content-Type": "application/json"
@@ -540,7 +540,7 @@ class ContentMakerAgent:
                 gemini_tools = [{"functionDeclarations": function_declarations}]
 
         response = requests.post(
-            f"{self.base_url}/gemini/v1/models/gemini-4-carbon:generateContent",
+            f"{self.base_url}/gemini/v1/models/gemini-4-neon:generateContent",
             headers={
                 "Authorization": f"Bearer {self.api_key}", 
                 "Content-Type": "application/json"

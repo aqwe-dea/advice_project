@@ -1,5 +1,5 @@
 {
-  "total_visits": 510,
+  "total_visits": 517,
   "unique_users": [
     "127.0.0.1"
   ],
@@ -4592,6 +4592,69 @@
       "agent": "ImageGenerator",
       "metadata": {
         "prompt_length": 311
+      }
+    },
+    {
+      "timestamp": "2026-12-04T21:18:11.273090+00:00",
+      "user_id": "127.0.0.1",
+      "endpoint": "ImageGeneratorView",
+      "agent": "ImageGenerator",
+      "metadata": {
+        "prompt_length": 541
+      }
+    },
+    {
+      "timestamp": "2026-12-04T22:25:13.553397+00:00",
+      "user_id": "127.0.0.1",
+      "endpoint": "ImageGeneratorView",
+      "agent": "ImageGenerator",
+      "metadata": {
+        "prompt_length": 296
+      }
+    },
+    {
+      "timestamp": "2026-12-04T22:29:21.689414+00:00",
+      "user_id": "127.0.0.1",
+      "endpoint": "ImageGeneratorView",
+      "agent": "ImageGenerator",
+      "metadata": {
+        "prompt_length": 444
+      }
+    },
+    {
+      "timestamp": "2026-12-04T23:49:00.376791+00:00",
+      "user_id": "127.0.0.1",
+      "endpoint": "AgentGemView",
+      "agent": "AgentGem",
+      "metadata": {
+        "question_length": 124
+      }
+    },
+    {
+      "timestamp": "2026-12-05T00:02:07.866195+00:00",
+      "user_id": "127.0.0.1",
+      "endpoint": "AgentGemView",
+      "agent": "AgentGem",
+      "metadata": {
+        "question_length": 124
+      }
+    },
+    {
+      "timestamp": "2026-12-05T00:28:57.187678+00:00",
+      "user_id": "127.0.0.1",
+      "endpoint": "AgentGemView",
+      "agent": "AgentGem",
+      "metadata": {
+        "question_length": 124
+      }
+    },
+    {
+      "timestamp": "2026-12-05T00:51:16.728188+00:00",
+      "user_id": "127.0.0.1",
+      "endpoint": "AgentGemView",
+      "agent": "AgentGem",
+      "metadata": {
+        "question_length": 124
       }
     }
   ],

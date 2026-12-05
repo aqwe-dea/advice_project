@@ -17,6 +17,30 @@ logger = logging.getLogger(__name__)
 class CycleManager:
     def __init__(self, agents: Dict[str, Any]):
         self.agents = agents  # {"main_advisor": AdvisorAgent, "journalist": JournalistAgent, ...}
+        ROUTING_MAP = {
+            "публикация|новость|статья|журналист": "Journalist",
+            "курс|обучение|уроки|учительница": "Teacher",
+            "сценарий|видео|ролик|режиссер": "Director",
+            "маркетинг|пост|продвижение|маркетолог": "Marketer",
+            "инвестиции|акции|финансы|инвестор": "Investor",
+            "фриланс|заказ|портфолио|фрилансер": "Freelancer",
+            "музыка|трек|аудио|композитор": "Composer",
+            "код|инструмент|функции|техник": "Technician-Tool",
+            "осинт|данные|компания|инсайдер": "Insider",
+            "главное|вопрос|совет|гемини": "Leadership-Gem",
+            "сервис|интеграция|решение|интегратор": "Integrator",
+            "общение|проверка|анализ|естественный": "Simple-Gpt",
+            "планирование|задачи|память|интеллектуальный": "Smart-Kimi",
+            "общее|помощь|здоровье|гпт": "Management-Gpt",
+            "важное|консультации|совет|клод": "Administration-Cla",
+            "контент|векторы|дизайн|мейкер": "Content-Maker",
+            "аудит|проверка|документы|аудитор": "Auditor-Checker",
+            "обзор|представление|услуга|партнер": "Partner-Representative",
+            "заявки|квалификация|клиенты|управляющий": "Lead-Manager",
+            "активы|портфель|риски|портфельный-менеджер": "Manager-Briefcase-Assets",
+            "продажи|предложения|торговля|продавец": "Seller-Dealer",
+            "книги|путеводители|сказки|автор": "Author" 
+        }
         self.routing_patterns = {
             re.compile(pattern): key 
             for pattern, key in ROUTING_MAP.items()  # вынести ROUTING_MAP в константу
