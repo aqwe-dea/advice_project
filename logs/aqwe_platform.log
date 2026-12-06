@@ -8204,3 +8204,19 @@ WARNING 2026-12-05 03:51:28,824 agent_gem Неизвестная структура ответа: ['code',
 WARNING 2026-12-05 03:51:28,828 agent_gem Пустой ответ от API. Данные: {"code": 500, "msg": "Server exception, please try again later"}
 WARNING 2026-12-05 03:51:40,383 agent_gem Неизвестная структура ответа: ['code', 'msg']
 WARNING 2026-12-05 03:51:55,027 agent_gem Неизвестная структура ответа: ['code', 'msg']
+INFO 2026-12-06 16:30:32,590 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-06 16:34:27,749 log Method Not Allowed: /generate-image/
+WARNING 2026-12-06 16:37:36,217 log Method Not Allowed: /image-edit/
+WARNING 2026-12-06 16:39:43,818 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:40:04,322 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:40:40,317 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:41:15,437 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:42:49,758 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:43:33,537 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:45:11,938 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:46:22,196 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:46:56,806 log Bad Request: /image-edit/
+WARNING 2026-12-06 16:53:26,594 log Bad Request: /image-edit/
+INFO 2026-12-06 16:54:17,915 image_edit Запрос на редактирование изображения: prompt=Please create a beautiful image of a flower garden...
+INFO 2026-12-06 16:54:22,646 image_edit Задача создана: task_id=0d711e3dbd9f3133d87939b42b61a995
+WARNING 2026-12-06 17:32:05,414 log Method Not Allowed: /generate-image/
