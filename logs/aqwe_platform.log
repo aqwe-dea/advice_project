@@ -8220,3 +8220,26 @@ WARNING 2026-12-06 16:53:26,594 log Bad Request: /image-edit/
 INFO 2026-12-06 16:54:17,915 image_edit Запрос на редактирование изображения: prompt=Please create a beautiful image of a flower garden...
 INFO 2026-12-06 16:54:22,646 image_edit Задача создана: task_id=0d711e3dbd9f3133d87939b42b61a995
 WARNING 2026-12-06 17:32:05,414 log Method Not Allowed: /generate-image/
+INFO 2026-12-08 00:26:01,369 autoreload Watching for file changes with StatReloader
+INFO 2026-12-09 04:49:41,121 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-09 04:52:07,309 log Method Not Allowed: /generate-image/
+WARNING 2026-12-09 04:53:03,683 log Method Not Allowed: /omnihuman-gen/
+WARNING 2026-12-09 04:55:35,684 log Method Not Allowed: /omnihuman-gen/
+INFO 2026-12-09 04:56:06,501 omnihuman_gen Запрос на редактирование изображения: prompt=Create talk avatar female by reference...
+ERROR 2026-12-09 04:56:06,902 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001AD9D06DFD0>: Failed to resolve 'api.kie.ai' ([Errno 11001] getaddrinfo failed)"))
+ERROR 2026-12-09 04:56:06,903 omnihuman_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-09 04:56:06,953 log Internal Server Error: /omnihuman-gen/
+INFO 2026-12-09 04:56:48,625 omnihuman_gen Запрос на редактирование изображения: prompt=Create talk avatar female by reference...
+ERROR 2026-12-09 04:56:48,776 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001AD9D3E4B90>: Failed to resolve 'api.kie.ai' ([Errno 11001] getaddrinfo failed)"))
+ERROR 2026-12-09 04:56:48,778 omnihuman_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-09 04:56:48,810 log Internal Server Error: /omnihuman-gen/
+INFO 2026-12-09 06:23:14,870 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-09 06:25:52,280 log Method Not Allowed: /omnihuman-gen/
+INFO 2026-12-09 06:27:10,783 omnihuman_gen Запрос на редактирование изображения: prompt=Create talk avatar female by reference...
+INFO 2026-12-09 06:27:21,966 omnihuman_gen Задача создана: task_id=7815c35fed0c3e21ab92a79ef0324ab9
+ERROR 2026-12-09 06:30:45,751 base Ошибка опроса: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+WARNING 2026-12-09 06:41:58,633 log Method Not Allowed: /generate-image/
+ERROR 2026-12-09 07:07:06,736 base Ошибка создания задачи: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+ERROR 2026-12-09 07:07:07,212 log Internal Server Error: /generate-image/
+INFO 2026-12-10 15:37:37,352 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-10 16:33:55,839 log Method Not Allowed: /generate-image/
