@@ -42,6 +42,15 @@ from .views import SeedanceGenView
 from .views import GeminittsGenView
 from .views import OmnihumanGenView
 from .views import VolcengineGenView
+from .views import GoogleNanoView
+from .views import LongcatAvatarView
+from .views import HappyWanView
+from .views import KlingImagesView
+from .views import KlingPageView
+from .views import LtxVideoView
+from .views import KieUpscalerView
+from .views import GptSvgView
+from .views import GptGifView
 from .views import CreateSessionView
 from .views import CreateCheckoutSessionView
 from .views import SessionStatusView
@@ -116,6 +125,15 @@ urlpatterns = [
     path('geminitts-gen/', GeminittsGenView.as_view(), name='geminitts-gen'),
     path('omnihuman-gen/', OmnihumanGenView.as_view(), name='omnihuman-gen'),
     path('volcengine-gen/', VolcengineGenView.as_view(), name='volcengine-gen'),
+    path('google-nano/', GoogleNanoView.as_view(), name='google-nano'),
+    path('longcat-avatar/', LongcatAvatarView.as_view(), name='longcat-avatar'),
+    path('happy-wan/', HappyWanView.as_view(), name='happy-wan'),
+    path('kling-images/', KlingImagesView.as_view(), name='kling-images'),
+    path('kling-page/', KlingPageView.as_view(), name='kling-page'),
+    path('ltx-video/', LtxVideoView.as_view(), name='ltx-video'),
+    path('kie-upscaler/', KieUpscalerView.as_view(), name='kie-upscaler'),
+    path('gpt-svg/', GptSvgView.as_view(), name='gpt-svg'),
+    path('gpt-gif/', GptGifView.as_view(), name='gpt-gif'),
     path('smart-agent/', SmartAgentView.as_view(), name='smart-agent'),
     path('agent-gpt/', AgentGptView.as_view(), name='agent-gpt'),
     path('agent-cla/', AgentClaView.as_view(), name='agent-cla'),

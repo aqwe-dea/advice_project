@@ -77,6 +77,15 @@ from .generators.seedance_gen import SeedanceGen
 from .generators.geminitts_gen import GeminittsGen
 from .generators.omnihuman_gen import OmnihumanGen
 from .generators.volcengine_gen import VolcengineGen
+from .generators.google_nano import GoogleNano
+from .generators.longcat_avatar import LongcatAvatar
+from .generators.happy_wan import HappyWan
+from .generators.ltx_video import LtxVideo
+from .generators.kling_images import KlingImages
+from .generators.kling_page import KlingPage
+from .generators.kie_upscaler import KieUpscaler
+from .generators.gpt_svg import GptSvg
+from .generators.gpt_gif import GptGif
 from .agents.agent_gpt import AgentGpt
 from .agents.agent_cla import AgentCla
 from .agents.agent_gem import AgentGem
@@ -5237,6 +5246,351 @@ class VolcengineGenView(APIView):
         if result.get('success'):
             return Response({
                 'volcengine_url': result['volcengine_url'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class GoogleNanoView(APIView):
+    """API endpoint для обработки изображений"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        image_input = request.data.get('image_input', [])
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = GoogleNano(api_key=api_key)
+        
+        result = generator.generate(prompt=prompt, image_input=image_input)
+        
+        if result.get('success'):
+            return Response({
+                'google_nano_url': result['google_nano_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class LongcatAvatarView(APIView):
+    """API endpoint для создания разговаривающих персонажей"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        image_url = request.data.get('image_url', '').strip()
+        audio_url = request.data.get('audio_url', '').strip()
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = LongcatAvatar(api_key=api_key)
+        
+        result = generator.generate(prompt=prompt, image_url=image_url, audio_url=audio_url)
+        
+        if result.get('success'):
+            return Response({
+                'longcat_avatar_url': result['longcat_avatar_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class HappyWanView(APIView):
+    """HAPPYWAN endpoint create smart video"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        first_frame_url = request.data.get('first_frame_url', '').strip()
+        last_frame_url = request.data.get('last_frame_url', '').strip()
+        reference_image_urls = request.data.get('reference_image_urls', [])
+        reference_audio_urls = request.data.get('reference_audio_urls', [])
+        reference_video_urls = request.data.get('reference_video_urls', [])
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = HappyWan(api_key=api_key)
+        
+        result = generator.generate(
+            prompt=prompt, 
+            first_frame_url=first_frame_url, 
+            last_frame_url=last_frame_url, 
+            reference_image_urls=reference_image_urls, 
+            reference_audio_urls=reference_audio_urls,
+            reference_video_urls=reference_video_urls,
+        )
+        
+        if result.get('success'):
+            return Response({
+                'happy_wan_url': result['happy_wan_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class KlingImagesView(APIView):
+    """KLING endpoint create mass images"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        elements = request.data.get('elements', '').strip()
+        image_urls = request.data.get('image_urls', [])
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = KlingImages(api_key=api_key)
+        
+        result = generator.generate(prompt=prompt, elements=elements, image_urls=image_urls)
+        
+        if result.get('success'):
+            return Response({
+                'kling_images_url': result['kling_images_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class LtxVideoView(APIView):
+    """API endpoint для создания видео"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        image_url = request.data.get('image_url', '').strip()
+        audio_url = request.data.get('audio_url', '').strip()
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = LtxVideo(api_key=api_key)
+        
+        result = generator.generate(prompt=prompt, image_url=image_url, audio_url=audio_url)
+        
+        if result.get('success'):
+            return Response({
+                'ltx_video_url': result['ltx_video_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class KieUpscalerView(APIView):
+    """API endpoint для улучшения изображений и видео"""
+    
+    def post(self, request):
+        image_url = request.data.get('image_url', '').strip()
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = KieUpscaler(api_key=api_key)
+        
+        result = generator.generate(image_url=image_url)
+        
+        if result.get('success'):
+            return Response({
+                'upscaler_url': result['upscaler_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class GptSvgView(APIView):
+    """API endpoint для генерации векторов"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        
+        user_id = request.user.id if request.user.is_authenticated else request.META.get('REMOTE_ADDR', 'anonymous')
+        
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = GptSvg(api_key=api_key)
+        
+        params = {
+            k: v for k, v in request.data.items()
+            if k not in ['prompt'] and v is not None
+        }
+        
+        result = generator.generate(prompt=prompt, **params)
+        
+        # Логируем вход
+        log_interaction(
+            user_id=user_id,
+            endpoint=self.__class__.__name__,
+            agent="GptSvg",  # или динамически
+            metadata={"prompt_length": len(request.data.get('prompt', ''))}
+        )
+
+        if result.get('success'):
+            return Response({
+                'gpt_svg_url': result['gpt_svg_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class GptGifView(APIView):
+    """API endpoint для создания анимации"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        input_urls = request.data.get('input_urls', [])
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = GptGif(api_key=api_key)
+        
+        result = generator.generate(prompt=prompt, input_urls=input_urls)
+        
+        if result.get('success'):
+            return Response({
+                'gpt_gif_url': result['gpt_gif_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class KlingPageView(APIView):
+    """KLING endpoint create page"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        image_urls = request.data.get('image_urls', [])
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = KlingPage(api_key=api_key)
+        
+        result = generator.generate(prompt=prompt, image_urls=image_urls)
+        
+        if result.get('success'):
+            return Response({
+                'kling_page_url': result['kling_page_url'],
+                'prompt': result['prompt'],
                 'model': result['model']
             })
         else:

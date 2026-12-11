@@ -46,6 +46,15 @@ from aqwe_app.views import SeedanceGenView
 from aqwe_app.views import GeminittsGenView
 from aqwe_app.views import OmnihumanGenView
 from aqwe_app.views import VolcengineGenView
+from aqwe_app.views import GoogleNanoView
+from aqwe_app.views import LongcatAvatarView
+from aqwe_app.views import HappyWanView
+from aqwe_app.views import KlingImagesView
+from aqwe_app.views import KlingPageView
+from aqwe_app.views import LtxVideoView
+from aqwe_app.views import KieUpscalerView
+from aqwe_app.views import GptSvgView
+from aqwe_app.views import GptGifView
 from aqwe_app.views import CreateSessionView
 from aqwe_app.views import CreateCheckoutSessionView
 from aqwe_app.views import SessionStatusView
@@ -128,6 +137,15 @@ urlpatterns = [
     path('geminitts-gen/', GeminittsGenView.as_view(), name='geminitts-gen'),
     path('omnihuman-gen/', OmnihumanGenView.as_view(), name='omnihuman-gen'),
     path('volcengine-gen/', VolcengineGenView.as_view(), name='volcengine-gen'),
+    path('google-nano/', GoogleNanoView.as_view(), name='google-nano'),
+    path('longcat-avatar/', LongcatAvatarView.as_view(), name='longcat-avatar'),
+    path('happy-wan/', HappyWanView.as_view(), name='happy-wan'),
+    path('kling-images/', KlingImagesView.as_view(), name='kling-images'),
+    path('kling-page/', KlingPageView.as_view(), name='kling-page'),
+    path('ltx-video/', LtxVideoView.as_view(), name='ltx-video'),
+    path('kie-upscaler/', KieUpscalerView.as_view(), name='kie-upscaler'),
+    path('gpt-svg/', GptSvgView.as_view(), name='gpt-svg'),
+    path('gpt-gif/', GptGifView.as_view(), name='gpt-gif'),
     path('smart-agent/', SmartAgentView.as_view(), name='smart-agent'),
     path('agent-gpt/', AgentGptView.as_view(), name='agent-gpt'),
     path('agent-cla/', AgentClaView.as_view(), name='agent-cla'),

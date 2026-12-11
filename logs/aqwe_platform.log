@@ -8243,3 +8243,13 @@ ERROR 2026-12-09 07:07:06,736 base Ошибка создания задачи: ('Connection aborted.
 ERROR 2026-12-09 07:07:07,212 log Internal Server Error: /generate-image/
 INFO 2026-12-10 15:37:37,352 autoreload Watching for file changes with StatReloader
 WARNING 2026-12-10 16:33:55,839 log Method Not Allowed: /generate-image/
+INFO 2026-12-11 06:53:24,609 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-11 06:56:45,293 log Method Not Allowed: /google-nano/
+WARNING 2026-12-11 06:57:53,768 log Method Not Allowed: /longcat-avatar/
+WARNING 2026-12-11 06:58:33,756 log Method Not Allowed: /happy-wan/
+WARNING 2026-12-11 06:59:00,880 log Method Not Allowed: /kling-images/
+WARNING 2026-12-11 06:59:13,216 log Method Not Allowed: /kling-page/
+WARNING 2026-12-11 06:59:26,648 log Method Not Allowed: /ltx-video/
+WARNING 2026-12-11 07:01:00,897 log Method Not Allowed: /kie-upscaler/
+WARNING 2026-12-11 07:01:29,087 log Method Not Allowed: /gpt-svg/
+WARNING 2026-12-11 07:01:36,244 log Method Not Allowed: /gpt-gif/
