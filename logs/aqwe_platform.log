@@ -8253,3 +8253,13 @@ WARNING 2026-12-11 06:59:26,648 log Method Not Allowed: /ltx-video/
 WARNING 2026-12-11 07:01:00,897 log Method Not Allowed: /kie-upscaler/
 WARNING 2026-12-11 07:01:29,087 log Method Not Allowed: /gpt-svg/
 WARNING 2026-12-11 07:01:36,244 log Method Not Allowed: /gpt-gif/
+INFO 2026-12-11 08:12:20,617 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-11 08:24:22,171 log Method Not Allowed: /google-nano/
+WARNING 2026-12-11 08:29:04,632 log Bad Request: /google-nano/
+INFO 2026-12-11 08:30:40,425 google_nano Запрос на редактирование изображения: prompt=Create an image based on the following description...
+ERROR 2026-12-11 08:31:16,009 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))
+ERROR 2026-12-11 08:31:16,009 google_nano Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-11 08:31:16,030 log Internal Server Error: /google-nano/
+WARNING 2026-12-11 08:31:56,965 log Method Not Allowed: /google-nano/
+INFO 2026-12-11 08:32:12,421 google_nano Запрос на редактирование изображения: prompt=Create an image based on the following description...
+INFO 2026-12-11 08:32:16,963 google_nano Задача создана: task_id=c7189d70c3bac4f3d4d1aadf2136a661
