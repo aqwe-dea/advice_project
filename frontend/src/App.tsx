@@ -62,6 +62,7 @@ import Awareness from "./blog/Awareness";
 import EnergyLife from "./blog/EnergyLife";
 import Resonance from './components/Resonance';
 import Services from './components/Services';
+import Dashboard from './components/Dashboard';
 
 function AppContent() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -432,6 +433,7 @@ function AppContent() {
           <Route path="/energylife" element={<EnergyLife />} />
           <Route path="/resonance" element={<Resonance />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
         <AdviceForm />
         <AdviceList />

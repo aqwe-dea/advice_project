@@ -8263,3 +8263,4 @@ ERROR 2026-12-11 08:31:16,030 log Internal Server Error: /google-nano/
 WARNING 2026-12-11 08:31:56,965 log Method Not Allowed: /google-nano/
 INFO 2026-12-11 08:32:12,421 google_nano Запрос на редактирование изображения: prompt=Create an image based on the following description...
 INFO 2026-12-11 08:32:16,963 google_nano Задача создана: task_id=c7189d70c3bac4f3d4d1aadf2136a661
+INFO 2026-12-13 01:58:22,620 autoreload Watching for file changes with StatReloader
