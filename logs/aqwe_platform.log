@@ -8264,3 +8264,127 @@ WARNING 2026-12-11 08:31:56,965 log Method Not Allowed: /google-nano/
 INFO 2026-12-11 08:32:12,421 google_nano Запрос на редактирование изображения: prompt=Create an image based on the following description...
 INFO 2026-12-11 08:32:16,963 google_nano Задача создана: task_id=c7189d70c3bac4f3d4d1aadf2136a661
 INFO 2026-12-13 01:58:22,620 autoreload Watching for file changes with StatReloader
+INFO 2026-12-13 03:26:17,181 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 03:29:58,277 log Method Not Allowed: /kling-images/
+WARNING 2026-12-13 03:29:58,283 log Method Not Allowed: /kling-images/
+INFO 2026-12-13 03:31:34,838 kling_images Запрос изображения: prompt=Create images based on the description in the pare...
+INFO 2026-12-13 03:31:45,808 kling_images Задача создана: task_id=a0f90c137c3cd3569e05789b3a10a1ad
+ERROR 2026-12-13 03:31:48,316 base Задача не выполнена: Internal Error, Please try again later.
+ERROR 2026-12-13 03:31:48,321 kling_images Задача не выполнена или таймаут
+ERROR 2026-12-13 03:31:48,341 log Internal Server Error: /kling-images/
+WARNING 2026-12-13 03:32:25,365 log Method Not Allowed: /kling-images/
+INFO 2026-12-13 03:34:25,742 kling_images Запрос изображения: prompt=Create images based on the description in the pare...
+INFO 2026-12-13 03:34:28,597 kling_images Задача создана: task_id=df775b1ae61e8215d8fce3b70299b684
+ERROR 2026-12-13 03:34:30,993 base Задача не выполнена: Internal Error, Please try again later.
+ERROR 2026-12-13 03:34:30,999 kling_images Задача не выполнена или таймаут
+ERROR 2026-12-13 03:34:31,020 log Internal Server Error: /kling-images/
+INFO 2026-12-13 03:38:34,025 kling_images Запрос изображения: prompt=Create images based on the description in the pare...
+ERROR 2026-12-13 03:38:36,949 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-13 03:38:36,955 kling_images Не удалось создать задачу на Создание изображения
+ERROR 2026-12-13 03:38:37,000 log Internal Server Error: /kling-images/
+INFO 2026-12-13 03:39:36,458 autoreload C:\advice_project\aqwe_app\generators\kling_images.py changed, reloading.
+INFO 2026-12-13 03:40:59,589 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 03:47:17,962 log Method Not Allowed: /kling-images/
+INFO 2026-12-13 03:52:00,155 kling_images Запрос изображения: prompt=Create images based on the description in the pare...
+ERROR 2026-12-13 03:52:18,019 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-13 03:52:18,254 kling_images Не удалось создать задачу на Создание изображения
+ERROR 2026-12-13 03:52:18,607 log Internal Server Error: /kling-images/
+WARNING 2026-12-13 04:01:49,893 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 04:06:53,793 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 04:07:03,860 log Internal Server Error: /gpt-svg/
+INFO 2026-12-13 04:11:56,239 autoreload C:\advice_project\aqwe_app\generators\kling_images.py changed, reloading.
+INFO 2026-12-13 04:14:05,593 autoreload Watching for file changes with StatReloader
+INFO 2026-12-13 04:16:54,487 autoreload C:\advice_project\aqwe_app\generators\base.py changed, reloading.
+INFO 2026-12-13 04:17:49,792 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 04:22:03,896 log Method Not Allowed: /google-nano/
+INFO 2026-12-13 04:23:44,898 google_nano Запрос на редактирование изображения: prompt=Create images based on the description in the pare...
+INFO 2026-12-13 04:23:50,022 google_nano Задача создана: task_id=d857b60707f2d24ea2dae5dc2d83a37c
+INFO 2026-12-13 04:45:22,075 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 04:47:51,462 log Method Not Allowed: /kling-images/
+INFO 2026-12-13 04:50:04,876 kling_images Запрос изображения: prompt=Create images based on the description in the pare...
+INFO 2026-12-13 04:50:10,221 kling_images Задача создана: task_id=a6f75a254326be35aa883c0791410289
+WARNING 2026-12-13 05:00:02,053 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 05:15:26,709 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 05:15:29,773 log Internal Server Error: /gpt-svg/
+INFO 2026-12-13 05:51:58,551 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 05:55:47,437 log Method Not Allowed: /kling-images/
+INFO 2026-12-13 05:57:57,295 kling_images Запрос изображения: prompt=Create images based on the description in the pare...
+INFO 2026-12-13 05:58:01,659 kling_images Задача создана: task_id=86449c7d43eeeaa8a219c10d4bf5588b
+WARNING 2026-12-13 06:02:19,242 kling_images Невалидный URL: None
+ERROR 2026-12-13 06:02:19,263 log Internal Server Error: /kling-images/
+INFO 2026-12-13 06:04:34,460 autoreload C:\advice_project\aqwe_app\generators\kling_images.py changed, reloading.
+INFO 2026-12-13 06:05:29,424 autoreload Watching for file changes with StatReloader
+INFO 2026-12-13 06:06:45,942 autoreload C:\advice_project\aqwe_app\generators\kling_images.py changed, reloading.
+INFO 2026-12-13 06:07:51,916 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 06:14:47,186 log Method Not Allowed: /kling-images/
+WARNING 2026-12-13 06:15:55,793 log Method Not Allowed: /kling-images/
+INFO 2026-12-13 06:16:48,673 kling_images Запрос изображения: prompt=Create images based on the description in the pare...
+INFO 2026-12-13 06:16:56,274 kling_images Задача создана: task_id=4a83f521805b84481167ef3b6bcc4021
+INFO 2026-12-13 06:46:27,091 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 06:51:13,911 log Method Not Allowed: /flux-gen/
+INFO 2026-12-13 06:53:14,945 flux_gen Запрос изображения: prompt=Create 4 images a logo design that symbolizes a pa...
+INFO 2026-12-13 06:53:18,842 flux_gen Задача создана: task_id=7923f6092ff0a1e412eb6188c0e9b7e3
+WARNING 2026-12-13 07:07:19,486 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 07:13:37,245 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 07:13:39,752 log Internal Server Error: /gpt-svg/
+WARNING 2026-12-13 07:13:57,677 log Method Not Allowed: /gpt-gif/
+INFO 2026-12-13 07:17:41,228 gpt_gif Запрос на редактирование изображения: prompt=Create animation image based on the description in...
+INFO 2026-12-13 07:17:43,958 gpt_gif Задача создана: task_id=cdf9883b9b634f1fffae094ea03835e9
+INFO 2026-12-13 07:27:53,629 autoreload C:\advice_project\aqwe_app\generators\gpt_svg.py changed, reloading.
+INFO 2026-12-13 07:34:10,547 autoreload Watching for file changes with StatReloader
+INFO 2026-12-13 07:37:41,067 autoreload C:\advice_project\aqwe_app\generators\gpt_svg.py changed, reloading.
+INFO 2026-12-13 07:38:58,522 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 07:40:46,011 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 07:44:32,340 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 07:44:34,043 log Internal Server Error: /gpt-svg/
+INFO 2026-12-13 07:51:00,174 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 07:54:29,898 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 07:56:18,077 log Internal Server Error: /gpt-svg/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 5509, in post
+    result = generator.generate(prompt=prompt, input_urls=input_urls, **params)
+TypeError: aqwe_app.generators.gpt_svg.GptSvg.generate() got multiple values for keyword argument 'input_urls'
+INFO 2026-12-13 07:58:44,925 autoreload C:\advice_project\aqwe_app\views.py changed, reloading.
+INFO 2026-12-13 08:01:19,509 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 08:02:42,979 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 08:06:45,964 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 08:06:46,771 log Internal Server Error: /gpt-svg/
+INFO 2026-12-13 08:10:08,487 autoreload C:\advice_project\aqwe_app\generators\gpt_svg.py changed, reloading.
+INFO 2026-12-13 08:12:21,629 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 08:15:16,565 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 08:16:53,473 base Ошибка создания задачи: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+ERROR 2026-12-13 08:17:00,148 log Internal Server Error: /gpt-svg/
+ERROR 2026-12-13 08:19:14,340 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 08:19:15,913 log Internal Server Error: /gpt-svg/
+INFO 2026-12-13 08:22:19,756 autoreload C:\advice_project\aqwe_app\generators\gpt_svg.py changed, reloading.
+INFO 2026-12-13 08:25:09,012 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 08:29:11,751 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 08:32:49,441 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 08:32:50,190 log Internal Server Error: /gpt-svg/
+INFO 2026-12-13 08:35:47,479 autoreload C:\advice_project\aqwe_app\generators\gpt_svg.py changed, reloading.
+INFO 2026-12-13 08:37:10,963 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 08:40:27,339 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 08:43:16,676 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 08:43:20,055 log Internal Server Error: /gpt-svg/
+INFO 2026-12-13 08:50:06,700 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-13 08:53:12,557 log Method Not Allowed: /gpt-svg/
+ERROR 2026-12-13 08:56:45,208 base Задача не выполнена: Internal Error
+ERROR 2026-12-13 08:56:45,992 log Internal Server Error: /gpt-svg/

@@ -83,15 +83,15 @@ class FluxGen(BaseGenerator):
             return {"success": False, "error": "Нет URL в результате"}
         
         # Валидация первого URL
-        first_url = result_urls[0].strip() if isinstance(result_urls[0], str) else None
-        if not self._is_valid_url(first_url):
-            logger.warning(f"Невалидный URL: {first_url}")
-            return {"success": False, "error": "Невалидный URL в результате"}
+        #first_url = result_urls.strip() if isinstance(result_urls, str) else None
+        #if not self._is_valid_url(first_url):
+        #    logger.warning(f"Невалидный URL: {first_url}")
+        #    return {"success": False, "error": "Невалидный URL в результате"}
         
-        logger.info(f"✅ Изображение создано: {first_url}")
+        logger.info(f"✅ Изображение создано: {result_urls}")
         return {
             "success": True,
-            "flux_url": first_url,
+            "flux_url": result_urls,
             "prompt": prompt,
             "model": self.DEFAULT_MODEL
         }

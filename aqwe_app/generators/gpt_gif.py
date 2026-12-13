@@ -79,15 +79,15 @@ class GptGif(BaseGenerator):
             return {"success": False, "error": "Нет URL в результате"}
         
         # Валидация первого URL
-        first_url = result_urls[0].strip() if isinstance(result_urls[0], str) else None
-        if not self._is_valid_url(first_url):
-            logger.warning(f"Невалидный URL: {first_url}")
-            return {"success": False, "error": "Невалидный URL в результате"}
+        #first_url = result_urls[0].strip() if isinstance(result_urls[0], str) else None
+        #if not self._is_valid_url(first_url):
+        #    logger.warning(f"Невалидный URL: {first_url}")
+        #    return {"success": False, "error": "Невалидный URL в результате"}
         
-        logger.info(f"✅ Изображение отредактировано: {first_url}")
+        logger.info(f"✅ Изображение отредактировано: {result_urls}")
         return {
             "success": True,
-            "gpt_gif_url": first_url,
+            "gpt_gif_url": result_urls,
             "prompt": prompt,
             "model": self.DEFAULT_MODEL
         }

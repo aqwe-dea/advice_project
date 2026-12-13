@@ -5490,7 +5490,8 @@ class GptSvgView(APIView):
                 {'error': 'Prompt обязателен'},
                 status=status.HTTP_400_BAD_REQUEST
             )
-        
+        input_urls = request.data.get('input_urls', [])
+
         api_key = os.getenv('KIETEST')
         if not api_key:
             return Response(
@@ -5500,12 +5501,12 @@ class GptSvgView(APIView):
         
         generator = GptSvg(api_key=api_key)
         
-        params = {
-            k: v for k, v in request.data.items()
-            if k not in ['prompt'] and v is not None
-        }
+        #params = {
+        #    k: v for k, v in request.data.items()
+        #    if k not in ['prompt'] and v is not None
+        #}
         
-        result = generator.generate(prompt=prompt, **params)
+        result = generator.generate(prompt=prompt, input_urls=input_urls)
         
         # Логируем вход
         log_interaction(

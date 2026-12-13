@@ -32,7 +32,7 @@ class BaseGenerator(ABC):
                     "model": model,
                     "input": input_data
                 },
-                timeout=60
+                timeout=(30, 3600)
             )
             response.raise_for_status()
             data = response.json()
@@ -41,7 +41,7 @@ class BaseGenerator(ABC):
             logger.error(f"Ошибка создания задачи: {str(e)}")
             return None
     
-    def _poll_task(self, task_id: str, max_wait: int = 600) -> Optional[Dict[str, Any]]:
+    def _poll_task(self, task_id: str, max_wait: int = 6000) -> Optional[Dict[str, Any]]:
         """Опрос задачи до завершения (макс. 10 минут)"""
         
         start = time.time()
@@ -52,7 +52,7 @@ class BaseGenerator(ABC):
                     f"{self.base_url}/api/v1/jobs/recordInfo",
                     headers=self.headers,
                     params={"taskId": task_id},
-                    timeout=60
+                    timeout=(30, 3600)
                 )
                 response.raise_for_status()
                 data = response.json().get('data', {})
