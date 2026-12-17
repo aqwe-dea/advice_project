@@ -5023,13 +5023,13 @@ class WanGenView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        first_frame_url = request.data.get('first_frame_url', '').strip()
-        last_frame_url = request.data.get('last_frame_url', '').strip()
+        #first_frame_url = request.data.get('first_frame_url', '').strip()
+        #last_frame_url = request.data.get('last_frame_url', '').strip()
         reference_image_urls = request.data.get('reference_image_urls', [])
-        reference_link_urls = request.data.get('reference_link_urls', [])
+        #reference_link_urls = request.data.get('reference_link_urls', [])
         reference_audio_urls = request.data.get('reference_audio_urls', [])
         reference_video_urls = request.data.get('reference_video_urls', [])
-        reference_file_urls = request.data.get('reference_file_urls', [])
+        #reference_file_urls = request.data.get('reference_file_urls', [])
 
         api_key = os.getenv('KIETEST')
         if not api_key:
@@ -5041,14 +5041,14 @@ class WanGenView(APIView):
         generator = WanGen(api_key=api_key)
         
         result = generator.generate(
-            prompt=prompt, 
-            first_frame_url=first_frame_url, 
-            last_frame_url=last_frame_url, 
+            prompt=prompt,
             reference_image_urls=reference_image_urls, 
-            reference_link_urls=reference_link_urls,
+            #reference_link_urls=reference_link_urls,
             reference_audio_urls=reference_audio_urls,
-            reference_video_urls=reference_video_urls,
-            reference_file_urls=reference_file_urls
+            reference_video_urls=reference_video_urls
+            #reference_file_urls=reference_file_urls
+            #first_frame_url=first_frame_url, 
+            #last_frame_url=last_frame_url, 
         )
         
         if result.get('success'):
@@ -5338,8 +5338,8 @@ class HappyWanView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        first_frame_url = request.data.get('first_frame_url', '').strip()
-        last_frame_url = request.data.get('last_frame_url', '').strip()
+        #first_frame_url = request.data.get('first_frame_url', '').strip()
+        #last_frame_url = request.data.get('last_frame_url', '').strip()
         reference_image_urls = request.data.get('reference_image_urls', [])
         reference_audio_urls = request.data.get('reference_audio_urls', [])
         reference_video_urls = request.data.get('reference_video_urls', [])
@@ -5355,11 +5355,11 @@ class HappyWanView(APIView):
         
         result = generator.generate(
             prompt=prompt, 
-            first_frame_url=first_frame_url, 
-            last_frame_url=last_frame_url, 
+            #first_frame_url=first_frame_url, 
+            #last_frame_url=last_frame_url, 
             reference_image_urls=reference_image_urls, 
             reference_audio_urls=reference_audio_urls,
-            reference_video_urls=reference_video_urls,
+            reference_video_urls=reference_video_urls
         )
         
         if result.get('success'):

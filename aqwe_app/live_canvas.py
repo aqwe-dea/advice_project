@@ -46,8 +46,8 @@ class LiveMultimodalWorkspace:
         image_urls: list,
         video_urls: list,
         audio_urls: list, 
-        file_urls: list,
-        link_urls: list,
+        #file_urls: list,
+        #link_urls: list,
         input_urls: list,
         character_ids: list,
         text: str = "", 
@@ -111,7 +111,7 @@ class LiveMultimodalWorkspace:
                 result = res_dict.get('minimax_url') or res_dict
             elif generator == "WanGen":
                 gen = WanGen(api_key=self.api_key, base_url=self.base_url)
-                res_dict = gen.generate(prompt=prompt, first_frame_url=first_frame_url, last_frame_url=last_frame_url, reference_image_urls=image_urls, reference_link_urls=link_urls, reference_audio_urls=audio_urls, reference_video_urls=video_urls, reference_file_urls=file_urls)
+                res_dict = gen.generate(prompt=prompt, reference_image_urls=image_urls, reference_audio_urls=audio_urls, reference_video_urls=video_urls)
                 result = res_dict.get('wan_url') or res_dict
             elif generator == "ViduGen":
                 gen = ViduGen(api_key=self.api_key, base_url=self.base_url)

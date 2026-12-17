@@ -8388,3 +8388,250 @@ INFO 2026-12-13 08:50:06,700 autoreload Watching for file changes with StatReloa
 WARNING 2026-12-13 08:53:12,557 log Method Not Allowed: /gpt-svg/
 ERROR 2026-12-13 08:56:45,208 base Задача не выполнена: Internal Error
 ERROR 2026-12-13 08:56:45,992 log Internal Server Error: /gpt-svg/
+INFO 2026-12-14 18:48:15,445 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-14 18:51:43,114 log Method Not Allowed: /longcat-avatar/
+ERROR 2026-12-14 18:53:09,923 log Internal Server Error: /longcat-avatar/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 5316, in post
+    result = generator.generate(prompt=prompt, image_url=image_url, audio_url=audio_url)
+  File "c:\advice_project\aqwe_app\generators\longcat_avatar.py", line 45, in generate
+    "nsfw_checker": true
+                    ^^^^
+NameError: name 'true' is not defined. Did you mean: 'True'?
+INFO 2026-12-14 18:55:18,331 autoreload C:\advice_project\aqwe_app\generators\longcat_avatar.py changed, reloading.
+INFO 2026-12-14 18:56:40,493 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-14 18:58:10,889 log Method Not Allowed: /longcat-avatar/
+INFO 2026-12-14 18:58:22,957 longcat_avatar Запрос генерации персонажа: prompt=Create talk avatar female by reference, she read b...
+INFO 2026-12-14 18:58:31,393 longcat_avatar Задача создана: task_id=01eb7803f25116f381ebad29cf817d45
+INFO 2026-12-14 19:17:18,584 autoreload C:\advice_project\aqwe_app\generators\vidu_gen.py changed, reloading.
+INFO 2026-12-14 19:18:34,771 autoreload Watching for file changes with StatReloader
+INFO 2026-12-14 19:20:31,232 autoreload C:\advice_project\aqwe_app\generators\wan_gen.py changed, reloading.
+INFO 2026-12-14 19:21:30,853 autoreload Watching for file changes with StatReloader
+INFO 2026-12-14 19:22:47,472 autoreload C:\advice_project\aqwe_app\generators\vidu_gen.py changed, reloading.
+INFO 2026-12-14 19:24:17,359 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-14 19:47:32,159 log Method Not Allowed: /vidu-gen/
+INFO 2026-12-14 19:48:32,967 vidu_gen Запрос на редактирование изображения: prompt=animate all images by referece, show view inside r...
+INFO 2026-12-14 19:48:39,508 vidu_gen Задача создана: task_id=27fe09562dfb127dd34eee491b7d860c
+WARNING 2026-12-14 19:53:22,104 log Method Not Allowed: /wan-gen/
+INFO 2026-12-14 19:54:05,107 wan_gen Запрос видео: prompt=animate these four images, start from window and e...
+ERROR 2026-12-14 19:54:10,780 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 19:54:10,787 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 19:54:10,851 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 19:57:14,900 wan_gen Запрос видео: prompt=animate these four images, start from window and e...
+ERROR 2026-12-14 19:57:18,291 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 19:57:18,295 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 19:57:18,360 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 19:58:35,769 wan_gen Запрос видео: prompt=animate these four images, start from window and e...
+ERROR 2026-12-14 19:58:42,080 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 19:58:42,102 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 19:58:42,162 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 20:02:33,922 wan_gen Запрос видео: prompt=animate these four images, start from window and e...
+ERROR 2026-12-14 20:02:38,781 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 20:02:38,812 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 20:02:38,848 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 20:17:23,841 wan_gen Запрос видео: prompt=animate these four images, start from window this ...
+ERROR 2026-12-14 20:17:27,978 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 20:17:28,023 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 20:17:28,059 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 20:21:59,774 wan_gen Запрос видео: prompt=animate these four images, start from window this ...
+ERROR 2026-12-14 20:22:02,226 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 20:22:02,231 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 20:22:02,335 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 20:23:55,066 wan_gen Запрос видео: prompt=animate these four images that described in pareth...
+ERROR 2026-12-14 20:23:57,340 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 20:23:57,345 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 20:23:57,420 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 20:32:48,421 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-14 20:39:43,131 log Method Not Allowed: /wan-gen/
+INFO 2026-12-14 20:40:43,377 wan_gen Запрос видео: prompt=animate these four images that described in pareth...
+ERROR 2026-12-14 20:40:48,505 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 20:40:48,527 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 20:40:48,546 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 20:41:24,871 wan_gen Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-14 20:41:29,229 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 20:41:29,235 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 20:41:29,258 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 21:09:48,424 wan_gen Запрос видео: prompt=animate these four images that described in pareth...
+ERROR 2026-12-14 21:09:58,756 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 21:09:58,791 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 21:09:59,403 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 21:10:16,413 wan_gen Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-14 21:10:23,080 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 21:10:23,085 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 21:10:23,219 log Internal Server Error: /wan-gen/
+INFO 2026-12-14 21:16:02,544 autoreload C:\advice_project\aqwe_app\generators\happy_wan.py changed, reloading.
+INFO 2026-12-14 21:20:36,787 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-14 21:24:45,220 log Method Not Allowed: /happy-wan/
+INFO 2026-12-14 21:25:54,209 happy_wan Запрос видео: prompt=animate these four images that described in pareth...
+ERROR 2026-12-14 21:25:58,512 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 21:25:58,690 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 21:25:58,713 log Internal Server Error: /happy-wan/
+INFO 2026-12-14 21:42:25,324 autoreload C:\advice_project\aqwe_app\generators\happy_wan.py changed, reloading.
+INFO 2026-12-14 21:50:15,765 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-14 21:56:35,993 log Method Not Allowed: /happy-wan/
+INFO 2026-12-14 21:57:56,457 happy_wan Запрос видео: prompt=animate these four images that described in pareth...
+ERROR 2026-12-14 21:58:08,218 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-14 21:58:08,240 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-14 21:58:08,263 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 15:18:58,951 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 15:43:36,687 log Method Not Allowed: /happy-wan/
+INFO 2026-12-15 16:14:12,767 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+INFO 2026-12-15 16:14:24,215 happy_wan Задача создана: task_id=4dd28f678d2db737a19b8c791b2fbba8
+ERROR 2026-12-15 16:15:03,205 base Задача не выполнена: Invalid or unsupported media file. Please check your input files (format, size and resolution) and try again.
+ERROR 2026-12-15 16:15:03,218 happy_wan Задача не выполнена или таймаут
+ERROR 2026-12-15 16:15:03,833 log Internal Server Error: /happy-wan/
+WARNING 2026-12-15 16:15:39,526 log Method Not Allowed: /wan-gen/
+INFO 2026-12-15 16:15:58,019 wan_gen Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-15 16:16:04,034 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 16:16:04,086 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 16:16:04,177 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 16:16:27,003 wan_gen Запрос видео: prompt=animate these four images that described in pareth...
+ERROR 2026-12-15 16:16:31,476 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 16:16:31,481 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 16:16:31,590 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 16:21:41,800 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+INFO 2026-12-15 16:21:47,008 happy_wan Задача создана: task_id=62d82dc8a9a7c13ed881d072e4974a4e
+ERROR 2026-12-15 16:22:26,065 base Задача не выполнена: Invalid or unsupported media file. Please check your input files (format, size and resolution) and try again.
+ERROR 2026-12-15 16:22:26,070 happy_wan Задача не выполнена или таймаут
+ERROR 2026-12-15 16:22:26,822 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 16:29:53,674 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-15 16:30:10,095 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 16:30:10,173 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 16:30:11,276 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 16:31:24,000 autoreload C:\advice_project\aqwe_app\generators\happy_wan.py changed, reloading.
+INFO 2026-12-15 16:38:08,245 autoreload Watching for file changes with StatReloader
+INFO 2026-12-15 16:44:56,088 autoreload Watching for file changes with StatReloader
+INFO 2026-12-15 16:49:00,518 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 16:51:25,316 log Method Not Allowed: /happy-wan/
+WARNING 2026-12-15 16:53:43,307 log Method Not Allowed: /happy-wan/
+INFO 2026-12-15 16:53:59,659 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-15 16:54:03,261 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 16:54:03,284 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 16:54:03,301 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 16:54:49,181 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+INFO 2026-12-15 16:54:51,597 happy_wan Задача создана: task_id=4ef61612f0fed236b190229c4a7e0473
+ERROR 2026-12-15 16:55:39,197 base Ошибка опроса: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+ERROR 2026-12-15 16:57:13,475 base Задача не выполнена: Invalid or unsupported media file. Please check your input files (format, size and resolution) and try again.
+ERROR 2026-12-15 16:57:13,475 happy_wan Задача не выполнена или таймаут
+ERROR 2026-12-15 16:57:13,497 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 16:58:39,918 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-15 16:58:42,186 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 16:58:42,190 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 16:58:42,208 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 17:00:02,133 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-15 17:00:05,148 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 17:00:05,153 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 17:00:05,174 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 17:01:25,879 happy_wan Запрос видео: prompt=Create animation image based on the description in...
+ERROR 2026-12-15 17:01:28,388 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 17:01:28,393 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 17:01:28,417 log Internal Server Error: /happy-wan/
+WARNING 2026-12-15 17:02:56,335 log Method Not Allowed: /wan-gen/
+INFO 2026-12-15 17:03:20,226 wan_gen Запрос видео: prompt=Create animation image based on the description in...
+INFO 2026-12-15 17:03:22,694 wan_gen Задача создана: task_id=dcad45cae062d95472c7d53ec0337c73
+WARNING 2026-12-15 17:09:30,343 log Method Not Allowed: /happy-wan/
+INFO 2026-12-15 17:12:22,137 happy_wan Запрос видео: prompt=create video you go by room from window to door, s...
+ERROR 2026-12-15 17:12:24,680 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 17:12:24,685 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 17:12:24,707 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 17:15:39,531 happy_wan Запрос видео: prompt=create video by refrence, move to door...
+ERROR 2026-12-15 17:15:42,917 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 17:15:42,923 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 17:15:42,945 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 17:16:31,971 happy_wan Запрос видео: prompt=animate all images by referece, show view inside r...
+ERROR 2026-12-15 17:16:35,065 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 17:16:35,070 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 17:16:35,091 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 17:19:24,989 happy_wan Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-15 17:19:28,278 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 17:19:28,283 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 17:19:28,305 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 17:21:00,329 happy_wan Запрос видео: prompt=create video that described in paretheses (go by r...
+ERROR 2026-12-15 17:21:03,156 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 17:21:03,162 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 17:21:03,219 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 17:38:21,206 autoreload C:\advice_project\aqwe_app\generators\happy_wan.py changed, reloading.
+INFO 2026-12-15 17:48:54,678 autoreload Watching for file changes with StatReloader
+INFO 2026-12-15 17:54:42,376 autoreload C:\advice_project\aqwe_app\views.py changed, reloading.
+INFO 2026-12-15 17:57:44,801 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 18:06:03,999 log Method Not Allowed: /happy-wan/
+INFO 2026-12-15 18:06:31,714 happy_wan Запрос видео: prompt=create video (go by room from window to door, see ...
+ERROR 2026-12-15 18:06:34,722 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 18:06:34,743 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 18:06:34,760 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 18:06:48,717 happy_wan Запрос видео: prompt=create video (go by room from window to door, see ...
+ERROR 2026-12-15 18:06:50,980 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 18:06:50,984 happy_wan Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 18:06:51,000 log Internal Server Error: /happy-wan/
+INFO 2026-12-15 18:30:36,684 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 18:32:52,641 log Method Not Allowed: /happy-wan/
+INFO 2026-12-15 18:33:58,001 happy_wan Запрос видео: prompt=create video from Image1 (go by room from window t...
+INFO 2026-12-15 18:34:01,494 happy_wan Задача создана: task_id=c740ff746d274850772d48e30d80645c
+INFO 2026-12-15 19:27:11,806 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 19:29:25,914 log Method Not Allowed: /wan-gen/
+INFO 2026-12-15 19:30:05,071 wan_gen Запрос видео: prompt=animate these images that described in paretheses ...
+ERROR 2026-12-15 19:30:09,477 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 19:30:09,500 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 19:30:09,520 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 19:31:39,241 wan_gen Запрос видео: prompt=create video by reference...
+ERROR 2026-12-15 19:31:41,698 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 19:31:41,702 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 19:31:41,721 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 19:40:55,955 autoreload C:\advice_project\aqwe_app\views.py changed, reloading.
+INFO 2026-12-15 19:43:40,610 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 21:02:31,727 log Method Not Allowed: /wan-gen/
+INFO 2026-12-15 21:03:52,433 wan_gen Запрос видео: prompt=create video by reference Image1 and Image2...
+ERROR 2026-12-15 21:03:56,909 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 21:03:56,965 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 21:03:56,982 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 21:04:24,810 wan_gen Запрос видео: prompt=create video by reference Image1 and Image2...
+ERROR 2026-12-15 21:04:31,336 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 21:04:31,340 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 21:04:31,360 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 21:16:58,763 autoreload C:\advice_project\aqwe_app\generators\wan_gen.py changed, reloading.
+INFO 2026-12-15 21:20:46,861 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 21:22:52,579 log Method Not Allowed: /wan-gen/
+INFO 2026-12-15 21:25:22,914 wan_gen Запрос видео: prompt=create video by Image1 cam move to door...
+ERROR 2026-12-15 21:25:52,474 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))
+ERROR 2026-12-15 21:25:52,476 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 21:25:53,528 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 21:39:34,855 autoreload C:\advice_project\aqwe_app\live_canvas.py changed, reloading.
+INFO 2026-12-15 22:07:23,848 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-15 22:08:14,936 log Method Not Allowed: /wan-gen/
+INFO 2026-12-15 22:09:00,601 wan_gen Запрос видео: prompt=create video by Image1 cam move to door...
+ERROR 2026-12-15 22:09:06,298 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 22:09:06,323 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 22:09:06,342 log Internal Server Error: /wan-gen/
+WARNING 2026-12-15 22:09:30,285 log Bad Request: /wan-gen/
+INFO 2026-12-15 22:09:38,136 wan_gen Запрос видео: prompt=create video by Image1 cam move to door...
+ERROR 2026-12-15 22:09:42,386 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 22:09:42,391 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 22:09:42,412 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 22:09:48,945 wan_gen Запрос видео: prompt=create video by Image1 cam move to door...
+ERROR 2026-12-15 22:09:51,747 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 22:09:51,752 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 22:09:51,770 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 22:10:18,001 wan_gen Запрос видео: prompt=create video by Image1 cam move to door...
+ERROR 2026-12-15 22:10:20,266 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-15 22:10:20,270 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-15 22:10:20,286 log Internal Server Error: /wan-gen/
+INFO 2026-12-15 22:10:54,255 wan_gen Запрос видео: prompt=create video by Image1 cam move to door...
+INFO 2026-12-15 22:10:58,452 wan_gen Задача создана: task_id=e23eac4a8d747c388e43c34961022a37

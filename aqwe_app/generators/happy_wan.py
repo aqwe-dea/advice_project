@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 class HappyWan(BaseGenerator):
     """Умное создание видео через KIE.ai"""
     
-    DEFAULT_MODEL = "happywan/video-prime"
+    DEFAULT_MODEL = "happywan/video"
     @staticmethod
     def _is_valid_url(url: str) -> bool:
         """Проверка валидности URL"""
@@ -23,11 +23,11 @@ class HappyWan(BaseGenerator):
         reference_image_urls: list,
         reference_audio_urls: list,
         reference_video_urls: list,
-        first_frame_url: str = "",
-        last_frame_url: str = "",
-        duration: int = 4,
-        audio: bool = True,
-        nsfw_checker: bool = True,
+        #first_frame_url: str = "",
+        #last_frame_url: str = "",
+        duration: int = 10,
+        #audio: bool = True,
+        #nsfw_checker: bool = True,
         **kwargs
     ) -> Dict[str, Any]:
         """
@@ -46,19 +46,19 @@ class HappyWan(BaseGenerator):
         
         input_data = {
             "prompt": prompt.strip(),
-            "first_frame_url": first_frame_url.strip(),
-            "last_frame_url": last_frame_url.strip(),
+            #"first_frame_url": first_frame_url.strip(),
+            #"last_frame_url": last_frame_url.strip(),
             "reference_image_urls": reference_image_urls,
             "reference_audio_urls": reference_audio_urls,
             "reference_video_urls": reference_video_urls,
-            "aspect_ratio": "1:1",
+            "aspect_ratio": "adaptive",
             "resolution": "480P",
             "duration": duration,
-            "audio": audio,
-            "nsfw_checker": nsfw_checker,
-            "reference_task_type": "reference",
-            "output_format": "mp4",
-            "return_last_frame": False
+            "audio": True,
+            #"nsfw_checker": True,
+            "reference_task_type": "reference"
+            #"output_format": "mp4",
+            #"return_last_frame": False
         }
 
         input_data.update({k: v for k, v in kwargs.items() if k not in input_data})

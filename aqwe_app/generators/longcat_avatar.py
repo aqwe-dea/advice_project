@@ -42,7 +42,7 @@ class LongcatAvatar(BaseGenerator):
             "image_url": image_url.strip(),
             "audio_url": audio_url.strip(),
             "resolution": "480p",
-            "nsfw_checker": true
+            "nsfw_checker": True
         }
 
         input_data.update({k: v for k, v in kwargs.items() if k not in input_data})
