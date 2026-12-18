@@ -86,6 +86,8 @@ from .generators.kling_page import KlingPage
 from .generators.kie_upscaler import KieUpscaler
 from .generators.gpt_svg import GptSvg
 from .generators.gpt_gif import GptGif
+from .generators.seed_3d import Seed3D
+from .generators.pix_verse import PixVerse
 from .agents.agent_gpt import AgentGpt
 from .agents.agent_cla import AgentCla
 from .agents.agent_gem import AgentGem
@@ -5591,6 +5593,99 @@ class KlingPageView(APIView):
         if result.get('success'):
             return Response({
                 'kling_page_url': result['kling_page_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class Seed3DView(APIView):
+    """API endpoint для генерации 3D моделей"""
+    
+    def post(self, request):
+        front_image_url = request.data.get('front_image_url', '').strip()
+        if not front_image_url:
+            return Response(
+                {'error': 'front_image_url обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        back_image_url = request.data.get('back_image_url', '').strip()
+        left_image_url = request.data.get('left_image_url', '').strip()
+        right_image_url = request.data.get('right_image_url', '').strip()
+        top_image_url = request.data.get('top_image_url', '').strip()
+        bottom_image_url = request.data.get('bottom_image_url', '').strip()
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = Seed3D(api_key=api_key)
+        
+        result = generator.generate(
+            front_image_url=front_image_url,
+            back_image_url=back_image_url,
+            left_image_url=left_image_url,
+            right_image_url=right_image_url,
+            top_image_url=top_image_url,
+            bottom_image_url=bottom_image_url
+        )
+        
+        if result.get('success'):
+            return Response({
+                'seed_3d_url': result['seed_3d_url'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class PixVerseView(APIView):
+    """PIXVERSE endpoint create multanimation"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        image1_url = request.data.get('image1_url', '').strip()
+        image2_url = request.data.get('image2_url', '').strip()
+        image3_url = request.data.get('image3_url', '').strip()
+        video_url = request.data.get('video_url', '').strip()
+        audio_url = request.data.get('audio_url', '').strip()
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = PixVerse(api_key=api_key)
+        
+        result = generator.generate(
+            prompt=prompt,
+            image1_url=image1_url,
+            image2_url=image2_url,
+            image3_url=image3_url,
+            video_url=video_url,
+            audio_url=audio_url
+        )
+        
+        if result.get('success'):
+            return Response({
+                'pix_verse_url': result['pix_verse_url'],
                 'prompt': result['prompt'],
                 'model': result['model']
             })

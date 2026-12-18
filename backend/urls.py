@@ -53,6 +53,8 @@ from aqwe_app.views import KlingImagesView
 from aqwe_app.views import KlingPageView
 from aqwe_app.views import LtxVideoView
 from aqwe_app.views import KieUpscalerView
+from aqwe_app.views import Seed3DView
+from aqwe_app.views import PixVerseView
 from aqwe_app.views import GptSvgView
 from aqwe_app.views import GptGifView
 from aqwe_app.views import CreateSessionView
@@ -144,6 +146,8 @@ urlpatterns = [
     path('kling-page/', KlingPageView.as_view(), name='kling-page'),
     path('ltx-video/', LtxVideoView.as_view(), name='ltx-video'),
     path('kie-upscaler/', KieUpscalerView.as_view(), name='kie-upscaler'),
+    path('seed-3d/', Seed3DView.as_view(), name='seed-3d'),
+    path('pix-verse/', PixVerseView.as_view(), name='pix-verse'),
     path('gpt-svg/', GptSvgView.as_view(), name='gpt-svg'),
     path('gpt-gif/', GptGifView.as_view(), name='gpt-gif'),
     path('smart-agent/', SmartAgentView.as_view(), name='smart-agent'),
