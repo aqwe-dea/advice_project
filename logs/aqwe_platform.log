@@ -8661,3 +8661,14 @@ INFO 2026-12-19 10:29:34,328 image_edit Задача создана: task_id=d90b9281db920970
 WARNING 2026-12-19 10:56:49,188 log Bad Request: /image-edit/
 INFO 2026-12-19 10:57:54,790 image_edit Запрос на редактирование изображения: prompt=Combine these two images into one; depict two youn...
 INFO 2026-12-19 10:57:57,756 image_edit Задача создана: task_id=f6487dd29d57ade7304d71483a3fc9b4
+INFO 2026-12-19 11:42:15,592 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-19 11:50:05,461 log Method Not Allowed: /image-edit/
+INFO 2026-12-19 11:51:14,811 image_edit Запрос на редактирование изображения: prompt=Combine these two images into one; depict two youn...
+ERROR 2026-12-19 11:51:34,984 base Ошибка создания задачи: ('Connection aborted.', ConnectionAbortedError(10053, 'Программа на вашем хост-компьютере разорвала установленное подключение', None, 10053, None))
+ERROR 2026-12-19 11:51:34,985 image_edit Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-19 11:51:35,024 log Internal Server Error: /image-edit/
+INFO 2026-12-19 11:54:05,470 image_edit Запрос на редактирование изображения: prompt=Combine these two images into one; depict two youn...
+INFO 2026-12-19 11:54:08,364 image_edit Задача создана: task_id=1c4ad4f211805d80d73f6cd16f79ae0c
+INFO 2026-12-19 12:06:15,647 autoreload Watching for file changes with StatReloader
+INFO 2026-12-19 12:09:22,124 image_edit Запрос на редактирование изображения: prompt=Combine these two images into one; depict two youn...
+INFO 2026-12-19 12:09:25,315 image_edit Задача создана: task_id=1129b879d7624eafabb309b6c2abaad6
