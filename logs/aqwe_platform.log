@@ -8701,3 +8701,7 @@ ERROR 2026-12-19 13:38:44,256 log Internal Server Error: /wan-gen/
 WARNING 2026-12-19 13:38:58,865 log Method Not Allowed: /vidu-gen/
 INFO 2026-12-19 13:40:54,831 vidu_gen Запрос на редактирование изображения: prompt=Create a sales funnel video based on Image1. Anima...
 INFO 2026-12-19 13:40:57,444 vidu_gen Задача создана: task_id=3e848eb167820cec126a68e5422ed61d
+INFO 2026-12-19 15:02:26,101 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-19 15:06:16,960 log Method Not Allowed: /happy-wan/
+INFO 2026-12-19 15:07:35,633 happy_wan Запрос видео: prompt=make a video from Image1 according to the descript...
+INFO 2026-12-19 15:07:38,650 happy_wan Задача создана: task_id=1ca59a331397303f68f7078fbe3ce80b
