@@ -21,16 +21,10 @@ class WanGen(BaseGenerator):
         self,
         prompt: str, # prompt 20000 character
         reference_image_urls: list,
-        #reference_link_urls: list,
         reference_audio_urls: list,
         reference_video_urls: list,
-        #reference_file_urls: list,
-        #first_frame_url: str = "",
-        #last_frame_url: str = "",
         duration: int = 10,
         seed: int = 0,
-        #audio: bool = True,
-        #nsfw_checker: bool = True,
         **kwargs
     ) -> Dict[str, Any]:
         """

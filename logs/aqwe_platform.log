@@ -8672,3 +8672,32 @@ INFO 2026-12-19 11:54:08,364 image_edit Задача создана: task_id=1c4ad4f211805d80
 INFO 2026-12-19 12:06:15,647 autoreload Watching for file changes with StatReloader
 INFO 2026-12-19 12:09:22,124 image_edit Запрос на редактирование изображения: prompt=Combine these two images into one; depict two youn...
 INFO 2026-12-19 12:09:25,315 image_edit Задача создана: task_id=1129b879d7624eafabb309b6c2abaad6
+INFO 2026-12-19 13:19:39,177 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-19 13:21:36,427 log Method Not Allowed: /happy-wan/
+INFO 2026-12-19 13:22:26,869 happy_wan Запрос видео: prompt=Create a sales funnel video based on Image1. Anima...
+INFO 2026-12-19 13:22:30,119 happy_wan Задача создана: task_id=a1c70e5b22f664e0fe02d6cb5fbe2824
+ERROR 2026-12-19 13:22:56,724 base Задача не выполнена: Invalid or unsupported media file. Please check your input files (format, size and resolution) and try again.
+ERROR 2026-12-19 13:22:56,728 happy_wan Задача не выполнена или таймаут
+ERROR 2026-12-19 13:22:56,745 log Internal Server Error: /happy-wan/
+INFO 2026-12-19 13:26:11,912 happy_wan Запрос видео: prompt=Create a sales funnel video based on Image1. Anima...
+INFO 2026-12-19 13:26:15,594 happy_wan Задача создана: task_id=b4fdee303bea8c5e872c97ed4d59e680
+ERROR 2026-12-19 13:26:43,115 base Задача не выполнена: Invalid or unsupported media file. Please check your input files (format, size and resolution) and try again.
+ERROR 2026-12-19 13:26:43,708 happy_wan Задача не выполнена или таймаут
+ERROR 2026-12-19 13:26:43,725 log Internal Server Error: /happy-wan/
+WARNING 2026-12-19 13:27:19,253 log Method Not Allowed: /wan-gen/
+INFO 2026-12-19 13:27:40,060 wan_gen Запрос видео: prompt=Create a sales funnel video based on Image1. Anima...
+ERROR 2026-12-19 13:27:44,309 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-19 13:27:44,313 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-19 13:27:44,330 log Internal Server Error: /wan-gen/
+INFO 2026-12-19 13:35:32,701 wan_gen Запрос видео: prompt=Create a sales funnel video based on Image1. Anima...
+ERROR 2026-12-19 13:35:37,971 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-19 13:35:37,977 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-19 13:35:38,748 log Internal Server Error: /wan-gen/
+WARNING 2026-12-19 13:37:21,253 log Bad Request: /wan-gen/
+INFO 2026-12-19 13:38:41,128 wan_gen Запрос видео: prompt=Create a sales funnel video from Image1. (Animate ...
+ERROR 2026-12-19 13:38:44,181 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-19 13:38:44,185 wan_gen Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-19 13:38:44,256 log Internal Server Error: /wan-gen/
+WARNING 2026-12-19 13:38:58,865 log Method Not Allowed: /vidu-gen/
+INFO 2026-12-19 13:40:54,831 vidu_gen Запрос на редактирование изображения: prompt=Create a sales funnel video based on Image1. Anima...
+INFO 2026-12-19 13:40:57,444 vidu_gen Задача создана: task_id=3e848eb167820cec126a68e5422ed61d
