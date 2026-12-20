@@ -42,7 +42,7 @@ class ImageEdit(BaseGenerator):
             "input_urls": input_urls,
             "aspect_ratio": "1:1",
             "resolution": "4K",
-            "quality": "xhigh",
+            "quality": "high",
             "background": "auto",
             "output_format": "png",
             "complexity": "high",

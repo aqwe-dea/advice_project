@@ -8705,3 +8705,17 @@ INFO 2026-12-19 15:02:26,101 autoreload Watching for file changes with StatReloa
 WARNING 2026-12-19 15:06:16,960 log Method Not Allowed: /happy-wan/
 INFO 2026-12-19 15:07:35,633 happy_wan Запрос видео: prompt=make a video from Image1 according to the descript...
 INFO 2026-12-19 15:07:38,650 happy_wan Задача создана: task_id=1ca59a331397303f68f7078fbe3ce80b
+INFO 2026-12-20 20:39:42,832 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-20 20:44:43,316 log Method Not Allowed: /happy-wan/
+WARNING 2026-12-20 20:45:28,955 log Method Not Allowed: /google-nano/
+INFO 2026-12-20 20:48:07,530 google_nano Запрос на редактирование изображения: prompt=Please create an image based on the following desc...
+INFO 2026-12-20 20:48:12,119 google_nano Задача создана: task_id=36f235882d5813e9b7b7024639d352ce
+WARNING 2026-12-20 20:54:00,518 log Method Not Allowed: /generate-image/
+INFO 2026-12-20 21:31:49,514 autoreload C:\advice_project\aqwe_app\generators\image_generator.py changed, reloading.
+INFO 2026-12-20 21:35:33,348 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-20 21:37:45,463 log Method Not Allowed: /generate-image/
+INFO 2026-12-20 22:45:28,143 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-20 22:49:21,905 log Method Not Allowed: /image-edit/
+INFO 2026-12-20 22:59:07,282 image_edit Запрос на редактирование изображения: prompt=Combine these two images into one; (depict two you...
+INFO 2026-12-20 22:59:11,287 image_edit Задача создана: task_id=8ed26cd656ec5aaaa23f301d937b0324
+WARNING 2026-12-20 23:06:37,604 log Method Not Allowed: /generate-image/
