@@ -609,9 +609,14 @@ class SmartAgent:
                 },
                 json={
                     "model": self.model,
-                    "stream": False,
                     "input": messages,
+                    "tools": api_tools,
+                    "tool_choice": "auto",
+                    "reasoning": {
+                        "effort": "high"
+                    },
                     "max_output_tokens": 10000,
+                    "stream": False,
                     "text": {
                         "format": {
                             "type": "json_schema",
@@ -636,9 +641,7 @@ class SmartAgent:
                                 "additionalProperties": False
                             }
                         }
-                    },
-                    "tools": api_tools if api_tools else None
-                    #"tool_choice": "auto"
+                    }
                 },
                 timeout=(30, 3600)
             )
@@ -691,9 +694,14 @@ class SmartAgent:
                             },
                             json={
                                 "model": self.model,
-                                "stream": False,
                                 "input": messages,
+                                "tools": api_tools,
+                                "tool_choice": "auto",
+                                "reasoning": {
+                                    "effort": "high"
+                                },
                                 "max_output_tokens": 10000,
+                                "stream": False,
                                 "text": {
                                     "format": {
                                         "type": "json_schema",
@@ -718,9 +726,7 @@ class SmartAgent:
                                             "additionalProperties": False
                                         }
                                     }
-                                },
-                                "tools": api_tools if api_tools else None
-                                #"tool_choice": "auto"
+                                }
                             },
                             timeout=(30, 3600)
                         )
@@ -794,9 +800,14 @@ class SmartAgent:
             },
             json={
                 "model": self.model,
-                "stream": False,
                 "input": messages,
+                "tools": api_tools,
+                "tool_choice": "auto",
+                "reasoning": {
+                    "effort": "high"
+                },
                 "max_output_tokens": 10000,
+                "stream": False,
                 "text": {
                     "format": {
                         "type": "json_schema",
@@ -822,8 +833,6 @@ class SmartAgent:
                         }
                     }
                 }
-                #"tools": api_tools if api_tools else None
-                #"tool_choice": "auto"
             },
             timeout=(30, 3600)
         )
@@ -852,9 +861,14 @@ class SmartAgent:
             },
             json={
                 "model": self.model,
-                "stream": False,
                 "input": messages,
+                "tools": api_tools,
+                "tool_choice": "auto",
+                "reasoning": {
+                    "effort": "high"
+                },
                 "max_output_tokens": 10000,
+                "stream": False,
                 "text": {
                     "format": {
                         "type": "json_schema",
@@ -880,8 +894,6 @@ class SmartAgent:
                         }
                     }
                 }
-                #"tools": api_tools if api_tools else None
-                #"tool_choice": "auto"
             },
             timeout=(30, 3600)
         )
