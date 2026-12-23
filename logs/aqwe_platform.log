@@ -9122,3 +9122,13 @@ INFO 2026-12-23 20:36:21,139 google_nano Задача создана: task_id=4d66d6a2ada9963
 WARNING 2026-12-23 20:52:38,092 log Method Not Allowed: /image-edit/
 INFO 2026-12-23 20:55:40,100 image_edit Запрос на редактирование изображения: prompt=Replace the girl in image 1 with the one from imag...
 INFO 2026-12-23 20:55:46,771 image_edit Задача создана: task_id=a89f3bb24793eb92da08dd1d68bb0a40
+INFO 2026-12-23 22:30:37,012 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-23 22:46:28,547 log Method Not Allowed: /google-nano/
+INFO 2026-12-23 22:48:53,175 google_nano Запрос на редактирование изображения: prompt=Change the clothing worn by the girl in the photo....
+ERROR 2026-12-23 22:49:04,939 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000002AADD66DFD0>: Failed to resolve 'api.kie.ai' ([Errno 11001] getaddrinfo failed)"))
+ERROR 2026-12-23 22:49:04,940 google_nano Не удалось создать задачу на редактирование изображения
+ERROR 2026-12-23 22:49:04,986 log Internal Server Error: /google-nano/
+INFO 2026-12-23 22:51:20,869 google_nano Запрос на редактирование изображения: prompt=Change the clothing worn by the girl in the photo....
+INFO 2026-12-23 22:51:45,007 google_nano Задача создана: task_id=6955eef827649bdfe16b8e7a9b0a56db
+ERROR 2026-12-23 22:52:59,791 base Ошибка опроса: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+ERROR 2026-12-23 22:54:04,257 base Ошибка опроса: HTTPSConnectionPool(host='api.kie.ai', port=443): Read timed out. (read timeout=30)
