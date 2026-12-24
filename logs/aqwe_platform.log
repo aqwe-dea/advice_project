@@ -9132,3 +9132,29 @@ INFO 2026-12-23 22:51:20,869 google_nano Запрос на редактирование изображения: p
 INFO 2026-12-23 22:51:45,007 google_nano Задача создана: task_id=6955eef827649bdfe16b8e7a9b0a56db
 ERROR 2026-12-23 22:52:59,791 base Ошибка опроса: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
 ERROR 2026-12-23 22:54:04,257 base Ошибка опроса: HTTPSConnectionPool(host='api.kie.ai', port=443): Read timed out. (read timeout=30)
+INFO 2026-12-24 23:14:33,545 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-24 23:24:17,970 log Method Not Allowed: /google-nano/
+WARNING 2026-12-24 23:25:55,154 log Method Not Allowed: /seed-3d/
+INFO 2026-12-24 23:27:16,770 seed_3d Запрос 3d модели: front_image=https://github.com/aqwe-dea/advice_project/blob/ma...
+ERROR 2026-12-24 23:27:34,968 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))
+ERROR 2026-12-24 23:27:40,413 seed_3d Не удалось создать задачу на Создание 3д модели
+ERROR 2026-12-24 23:27:40,616 log Internal Server Error: /seed-3d/
+INFO 2026-12-24 23:29:34,524 seed_3d Запрос 3d модели: front_image=https://github.com/aqwe-dea/advice_project/blob/ma...
+INFO 2026-12-24 23:29:37,289 seed_3d Запрос 3d модели: front_image=https://github.com/aqwe-dea/advice_project/blob/ma...
+INFO 2026-12-24 23:29:38,083 seed_3d Задача создана: task_id=d74c37de9961af0954fbc1638d7d0e79
+INFO 2026-12-24 23:29:40,554 seed_3d Задача создана: task_id=6a745d6be3c249be3dee3b8c6f37abc8
+ERROR 2026-12-24 23:30:30,848 base Задача не выполнена: Internal Error, Please try again later.
+ERROR 2026-12-24 23:30:30,852 seed_3d Задача не выполнена или таймаут
+ERROR 2026-12-24 23:30:30,869 log Internal Server Error: /seed-3d/
+ERROR 2026-12-24 23:30:32,612 base Задача не выполнена: Internal Error, Please try again later.
+ERROR 2026-12-24 23:30:32,617 seed_3d Задача не выполнена или таймаут
+ERROR 2026-12-24 23:30:34,130 log Internal Server Error: /seed-3d/
+INFO 2026-12-24 23:31:47,458 seed_3d Запрос 3d модели: front_image=https://github.com/aqwe-dea/advice_project/blob/ma...
+INFO 2026-12-24 23:31:49,887 seed_3d Задача создана: task_id=92fbb1d6aefc9fe1750813ce41a9590a
+ERROR 2026-12-24 23:32:41,927 base Задача не выполнена: Internal Error, Please try again later.
+ERROR 2026-12-24 23:32:41,931 seed_3d Задача не выполнена или таймаут
+ERROR 2026-12-24 23:32:41,948 log Internal Server Error: /seed-3d/
+INFO 2026-12-24 23:33:57,768 seed_3d Запрос 3d модели: front_image=https://github.com/aqwe-dea/advice_project/blob/ma...
+INFO 2026-12-24 23:34:00,286 seed_3d Задача создана: task_id=6f80ae4123e191eebfb4f726d29ea761
+INFO 2026-12-25 00:12:05,691 seed_3d Запрос 3d модели: front_image=https://github.com/aqwe-dea/advice_project/blob/ma...
+INFO 2026-12-25 00:12:22,065 seed_3d Задача создана: task_id=11906985d59f9aa31f93817d8fb8be84
