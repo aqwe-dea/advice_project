@@ -259,7 +259,7 @@ class SmartAgent:
             return "", None
         
         except Exception as e:
-            logger.error(f"Ошибка извлечения: {e} | Данные: {str(data)[:500]}")
+            logger.error(f"Ошибка извлечения: {e} | Данные: {str(data)[:1500]}")
             return "", None
 
     def _extract_text(self, data: dict) -> tuple[str, Optional[Dict]]:
@@ -301,7 +301,7 @@ class SmartAgent:
             return "", None
         
         except Exception as e:
-            logger.error(f"Ошибка извлечения: {e} | Данные: {str(data)[:500]}")
+            logger.error(f"Ошибка извлечения: {e} | Данные: {str(data)[:1500]}")
             return "", None
 
     def _call_llm(self, prompt: str) -> str:
@@ -611,7 +611,7 @@ class SmartAgent:
                     "model": self.model,
                     "input": messages,
                     "tools": api_tools,
-                    "tool_choice": "auto",
+                    #"tool_choice": "auto",
                     "reasoning": {
                         "effort": "high"
                     },
@@ -696,7 +696,7 @@ class SmartAgent:
                                 "model": self.model,
                                 "input": messages,
                                 "tools": api_tools,
-                                "tool_choice": "auto",
+                                #"tool_choice": "auto",
                                 "reasoning": {
                                     "effort": "high"
                                 },
@@ -799,10 +799,10 @@ class SmartAgent:
                 "Content-Type": "application/json"
             },
             json={
-                "model": self.model,
+                "model": "kimi-k3",
                 "input": messages,
-                "tools": api_tools,
-                "tool_choice": "auto",
+                #"tools": api_tools,
+                #"tool_choice": "auto",
                 "reasoning": {
                     "effort": "high"
                 },
@@ -839,8 +839,14 @@ class SmartAgent:
         response.raise_for_status()
         data = response.json()
         text = self._extract_text(data)
-        logger.info(f"📥 Ответ от KIMI: {text[:200]}...")
-        return text
+        if text:
+            self.context.append({"role": "user", "content": [{"type": "input_text", "text": prompt}]})
+            self.context.append({"role": "assistant", "content": [{"type": "output_text", "text": text}]})
+            logger.info(f"📥 Ответ от KIMI: {text[:200]}...")
+                #logger.info(f"✅ Ответ агента: {text[:1500]}...")
+            return text
+        
+        #return text
 
     def _goal_result(self, current_status: str, desired_goal: str) -> str:
         """Сравнивает текущий статус с желаемой целью и выдает план преодоления разрыва"""
@@ -860,10 +866,10 @@ class SmartAgent:
                 "Content-Type": "application/json"
             },
             json={
-                "model": self.model,
+                "model": "kimi-k3",
                 "input": messages,
-                "tools": api_tools,
-                "tool_choice": "auto",
+                #"tools": api_tools,
+                #"tool_choice": "auto",
                 "reasoning": {
                     "effort": "high"
                 },
@@ -900,8 +906,14 @@ class SmartAgent:
         response.raise_for_status()
         data = response.json()
         text = self._extract_text(data)
-        logger.info(f"📥 Ответ от KIMI: {text[:200]}...")
-        return text
+        if text:
+            self.context.append({"role": "user", "content": [{"type": "input_text", "text": prompt}]})
+            self.context.append({"role": "assistant", "content": [{"type": "output_text", "text": text}]})
+            logger.info(f"📥 Ответ от KIMI: {text[:200]}...")
+                #logger.info(f"✅ Ответ агента: {text[:1500]}...")
+            return text
+        
+        #return text
     
     def web_search(self, query: str, max_results: int = 5) -> str:
         """Ищет информацию в интернете. Возвращает JSON с title/url/snippet."""

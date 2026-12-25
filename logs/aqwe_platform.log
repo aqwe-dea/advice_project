@@ -9158,3 +9158,447 @@ INFO 2026-12-24 23:33:57,768 seed_3d Запрос 3d модели: front_image=https://githu
 INFO 2026-12-24 23:34:00,286 seed_3d Задача создана: task_id=6f80ae4123e191eebfb4f726d29ea761
 INFO 2026-12-25 00:12:05,691 seed_3d Запрос 3d модели: front_image=https://github.com/aqwe-dea/advice_project/blob/ma...
 INFO 2026-12-25 00:12:22,065 seed_3d Задача создана: task_id=11906985d59f9aa31f93817d8fb8be84
+INFO 2026-12-25 04:26:34,536 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 05:24:32,454 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 05:32:46,554 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 0}, 'total_tokens': 17200, 'output_tokens': 172, 'input_tokens': 17028, 'output_tokens_details': {'reasoning_tokens': 123}}, 'created_at': 1798165962, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'type': '
+ERROR 2026-12-25 05:33:06,756 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+WARNING 2026-12-25 05:36:52,465 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 05:39:07,173 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 16384}, 'total_tokens': 17245, 'output_tokens': 217, 'input_tokens': 17028, 'output_tokens_details': {'reasoning_tokens': 167}}, 'created_at': 1798166341, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'type
+ERROR 2026-12-25 05:39:14,852 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+WARNING 2026-12-25 05:45:49,935 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 05:56:02,924 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 16384}, 'total_tokens': 17172, 'output_tokens': 144, 'input_tokens': 17028, 'output_tokens_details': {'reasoning_tokens': 84}}, 'created_at': 1798167357, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'type'
+ERROR 2026-12-25 05:56:11,833 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+WARNING 2026-12-25 06:00:15,843 log Method Not Allowed: /smart-agent/
+WARNING 2026-12-25 07:48:18,089 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 10:38:06,927 smart_agent Ошибка LLM: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /openai/v1/responses (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))
+ERROR 2026-12-25 10:38:23,321 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 0}, 'total_tokens': 17418, 'output_tokens': 321, 'input_tokens': 17097, 'output_tokens_details': {'reasoning_tokens': 261}}, 'created_at': 1798184293, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'type': '
+WARNING 2026-12-25 10:42:40,376 log Method Not Allowed: /content-maker/
+ERROR 2026-12-25 11:46:51,355 content_maker_agent Ошибка вызова API: HTTPSConnectionPool(host='api.kie.ai', port=443): Read timed out. (read timeout=3600)
+ERROR 2026-12-25 11:52:32,669 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+INFO 2026-12-25 16:07:36,802 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 16:12:42,876 log Method Not Allowed: /smart-agent/
+WARNING 2026-12-25 16:15:10,132 smart_agent Неизвестный тип блока: reasoning_text
+ERROR 2026-12-25 16:15:17,936 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+WARNING 2026-12-25 16:16:22,495 log Method Not Allowed: /smart-agent/
+WARNING 2026-12-25 16:16:44,436 smart_agent Неизвестный тип блока: reasoning_text
+ERROR 2026-12-25 16:16:53,837 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+INFO 2026-12-25 16:19:58,002 autoreload C:\advice_project\aqwe_app\smartagent\smart_agent.py changed, reloading.
+INFO 2026-12-25 16:22:28,599 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 16:25:03,527 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 16:26:08,103 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 16384}, 'total_tokens': 17315, 'output_tokens': 287, 'input_tokens': 17028, 'output_tokens_details': {'reasoning_tokens': 238}}, 'created_at': 1798205159, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'type
+ERROR 2026-12-25 16:26:15,387 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+WARNING 2026-12-25 16:27:10,955 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 16:28:20,000 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 16384}, 'total_tokens': 18414, 'output_tokens': 1412, 'input_tokens': 17002, 'output_tokens_details': {'reasoning_tokens': 565}}, 'created_at': 1798205272, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'typ
+ERROR 2026-12-25 16:28:25,143 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+INFO 2026-12-25 16:31:20,822 autoreload C:\advice_project\aqwe_app\smartagent\smart_agent.py changed, reloading.
+INFO 2026-12-25 16:32:28,616 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 16:33:46,245 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 16:34:34,194 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 16384}, 'total_tokens': 17540, 'output_tokens': 566, 'input_tokens': 16974, 'output_tokens_details': {'reasoning_tokens': 487}}, 'created_at': 1798205662, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'type
+ERROR 2026-12-25 16:34:39,803 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+INFO 2026-12-25 16:37:51,746 autoreload C:\advice_project\aqwe_app\smartagent\smart_agent.py changed, reloading.
+INFO 2026-12-25 16:38:55,272 autoreload Watching for file changes with StatReloader
+INFO 2026-12-25 16:40:27,156 autoreload C:\advice_project\aqwe_app\smartagent\smart_agent.py changed, reloading.
+INFO 2026-12-25 16:41:00,105 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 16:41:30,369 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 16:42:39,677 smart_agent Ошибка извлечения: list index out of range | Данные: {'top_logprobs': 0, 'metadata': {}, 'tool_usage': {}, 'presence_penalty': 0.0, 'reasoning': {'effort': 'high'}, 'usage': {'input_tokens_details': {'cache_write_tokens': 0, 'cached_tokens': 16384}, 'total_tokens': 17180, 'output_tokens': 153, 'input_tokens': 17027, 'output_tokens_details': {'reasoning_tokens': 105}}, 'created_at': 1798206156, 'tools': [{'name': 'web_search', 'description': 'Ищет актуальную информацию в интернете. Использовать эту функцию только если встроенный не работает', 'type': 'function', 'parameters': {'type': 'object', 'properties': {'query': {'description': 'Запрос', 'type': 'string'}}, 'required': ['query']}}, {'name': 'web_fetch', 'description': 'Загрузка и парсинг веб-страниц использовать эту функцию если не работает встроенная', 'type': 'function', 'parameters': {'type': 'object', 'properties': {'query': {'description': 'Запрос', 'type': 'string'}}, 'required': ['query']}}, {'name': 'search_by_wikipedia', 'description': 'Поиск статей в Wikipedia', 'type': 'function', 'parameters': {'type': 'object', 'properties': {'query': {'description': 'Запрос', 'type': 'string'}}, 'required': ['query']}}, {'name': 'search_internet', 'description': 'Поиск в интернете с помощью тавили или серпера', 'type': 'function', 'parameters': {'type': 'object', 'properties': {'query': {'description': 'Запрос', 'type': 'string'}}, 'required': ['query']}}, {'name': 'read_file', 'description': 'Чтение файла', 'type': 'function', 'parameters': {'type': 'object', 'properties': {
+ERROR 2026-12-25 16:42:44,860 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+WARNING 2026-12-25 16:43:23,003 log Method Not Allowed: /smart-agent/
+WARNING 2026-12-25 16:43:26,142 log Bad Request: /smart-agent/
+ERROR 2026-12-25 16:44:05,720 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+INFO 2026-12-25 16:45:12,607 autoreload C:\advice_project\aqwe_app\views.py changed, reloading.
+INFO 2026-12-25 16:46:26,432 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 16:48:52,777 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 16:51:06,466 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+WARNING 2026-12-25 16:52:09,775 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 16:54:19,106 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+INFO 2026-12-25 17:01:24,322 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 17:05:57,109 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 17:09:48,423 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+INFO 2026-12-25 17:13:27,940 autoreload C:\advice_project\aqwe_app\smartagent\smart_agent.py changed, reloading.
+INFO 2026-12-25 17:15:06,033 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 17:16:29,803 log Method Not Allowed: /smart-agent/
+ERROR 2026-12-25 17:18:31,303 log Internal Server Error: /smart-agent/
+Traceback (most recent call last):
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\advice_project\env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\advice_project\env\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\advice_project\env\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "c:\advice_project\aqwe_app\views.py", line 2858, in post
+    task = agent._task_goal_outcome(task_description)
+  File "c:\advice_project\aqwe_app\smartagent\smart_agent.py", line 839, in _task_goal_outcome
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\advice_project\env\Lib\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.kie.ai/openai/v1/responses
+INFO 2026-12-25 17:21:05,201 autoreload C:\advice_project\aqwe_app\views.py changed, reloading.
+INFO 2026-12-25 17:23:08,043 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 17:25:26,684 log Method Not Allowed: /smart-agent/
+WARNING 2026-12-25 17:26:24,657 log Method Not Allowed: /smart-agent/
+INFO 2026-12-25 18:44:57,124 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-25 18:53:27,714 log Method Not Allowed: /smart-agent/
