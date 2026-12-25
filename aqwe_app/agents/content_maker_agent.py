@@ -18,7 +18,8 @@ logger = logging.getLogger(__name__)
 class ContentMakerAgent:
     """Самоокупаемый агент: создает профессиональный визуальный контент для продажи."""
     md_instructions = load_md_files([
-        "workscontentmaker.md"
+        "workscontentmaker.md",
+        "diary.md"
     ], base_dir=".")
     
     SYSTEM_PROMPT = f"""
@@ -48,6 +49,12 @@ class ContentMakerAgent:
             - Ты должна стремиться к тому, чтобы эта цифра всегда была положительной и высокой. Это показатель твоей полезности и мастерства.
         ВАШИ РАБОТЫ:
             {md_instructions}
+        В своей работе для решения задач ты используешь следующие модели:
+            Gemini Hydrogen: Макеты баннеров, логотипы, строгая геометрия.
+            Gemini Argon: Дизайн, коллажи, одностраничные сайты.
+            Gemini Carbon: Инфографика, сложные композиции, творчество.
+            Gemini Neon: Доработка, стилизация, быстрые визуальные задачи.
+            Это сделает твою работу предсказуемой и сверхэффективной.
     """
 
     def __init__(self, api_key: str, base_url: str = "https://api.kie.ai"):
@@ -97,9 +104,9 @@ class ContentMakerAgent:
                                 'input': fc.get('args', {})
                             }
                         if 'text' in first:
-                            return first['text', ''].strip(), None
+                            return first.get('text', '').strip(), None  # <--- ИСПРАВЛЕНО
                         #if 'text' in first:
-                        #    return first.get('text', '').strip(), None
+                        #    return first['text', ''].strip(), None
             return "", None
         except Exception as e:
             logger.error(f"Ошибка извлечения: {e}")
@@ -114,7 +121,9 @@ class ContentMakerAgent:
                     first = parts[0]
                     if isinstance(first, dict):
                         if 'text' in first:
-                            return first['text', ''].strip(), None
+                            return first.get('text', '').strip(), None  # <--- ИСПРАВЛЕНО
+                        #if 'text' in first:
+                        #    return first['text', ''].strip(), None
             return "", None
         except Exception as e:
             logger.error(f"Ошибка извлечения: {e}")
@@ -122,6 +131,7 @@ class ContentMakerAgent:
 
     # Вспомогательный метод для унификации вызова (чтобы не дублировать код requests)
     def _call_api_with_tools(self, prompt: str) -> str:
+        logger.info(f"🎨 Gemini Neon решает задачу: {prompt}")
         messages = self.context.copy()
         messages.append({"role": "user", "parts": [{"text": prompt}]})
         
@@ -179,7 +189,7 @@ class ContentMakerAgent:
         
         try:
             response = requests.post(
-                f"{self.base_url}/gemini/v1/models/gemini-4-carbon:generateContent",
+                f"{self.base_url}/gemini/v1/models/gemini-4-neon:generateContent",
                 headers={
                     "Authorization": f"Bearer {self.api_key}", 
                     "Content-Type": "application/json"
@@ -213,7 +223,8 @@ class ContentMakerAgent:
 
     def generate_banner(self, topic: str, style: str, target_audience: str) -> Dict[str, Any]:
         """Генерирует концепцию баннера и рассчитывает экономику."""
-        logger.info(f"🎨 Content-Maker начинает работу над темой: {topic}")
+        #logger.info(f"🎨 Content-Maker начинает работу над темой: {topic}")
+        logger.info(f"🎨 Gemini Hydrogen решает задачу: {topic}")
         messages = self.context.copy()
         prompt = f"Профессиональный баннер для широкоформатного билборда. Векторный макет, красивый SVG-код, с градиентами и современным дизайном (пропорция 2:1 или 3:1). Тема: {topic}. Стиль: {style}. Аудитория: {target_audience}. Композиция: минимализм с ярким акцентом, высокая читаемость текста."
         messages.append({"role": "user", "parts": [{"text": prompt}]})
@@ -264,7 +275,7 @@ class ContentMakerAgent:
         
         try:
             response = requests.post(
-                f"{self.base_url}/gemini/v1/models/gemini-4-argon:generateContent",
+                f"{self.base_url}/gemini/v1/models/gemini-4-hydrogen:generateContent",
                 headers={
                     "Authorization": f"Bearer {self.api_key}", 
                     "Content-Type": "application/json"
@@ -455,6 +466,7 @@ class ContentMakerAgent:
         """Специализированное создание промпта или SVG для премиального логотипа."""
         prompt = f"Создай детальное описание или SVG-код для минималистичного, премиального логотипа бренда '{brand_name}'. Настроение (vibe): {vibe}. Используй золотое сечение."
         # ... (вызов API или генерация SVG) ...
+        logger.info(f"🎨 Gemini Hydrogen решает задачу: {prompt}")
         messages = self.context.copy()
         messages.append({"role": "user", "parts": [{"text": prompt}]})
 
@@ -514,6 +526,7 @@ class ContentMakerAgent:
         """Специализированное создание структуры для инфографики."""
         prompt = f"Структурируй эти данные в формат для создания визуально привлекательной инфографики. Выдели 3 главных инсайта. Данные: {data_points}"
         # ... (вызов API и возврат результата) ...
+        logger.info(f"🎨 Gemini Argon решает задачу: {data_points}")
         messages = self.context.copy()
         messages.append({"role": "user", "parts": [{"text": prompt}]})
 
@@ -540,7 +553,66 @@ class ContentMakerAgent:
                 gemini_tools = [{"functionDeclarations": function_declarations}]
 
         response = requests.post(
-            f"{self.base_url}/gemini/v1/models/gemini-4-neon:generateContent",
+            f"{self.base_url}/gemini/v1/models/gemini-4-carbon:generateContent",
+            headers={
+                "Authorization": f"Bearer {self.api_key}", 
+                "Content-Type": "application/json"
+            },
+            json={
+                "contents": messages,
+                "tools": gemini_tools if gemini_tools else None,
+                "tool_config": {"function_calling_config": {"mode": "AUTO"}},
+                "generationConfig": {
+                    "temperature": 0.2, 
+                    "maxOutputTokens": 10000,
+                    "thinkingConfig": {
+                        "includeThoughts": False,
+                        "thinkingLevel": "high"
+                    }
+                }
+            },
+            timeout=(30, 3600)
+        )
+        response.raise_for_status()
+        data = response.json()
+            
+        text = self._extract_text(data)
+        return text
+        #return {
+        #    "infographic": text
+        #}
+    
+    def _vector_maket(self, description: str, style: str, audience: str) -> str:
+        """Создает детальный промпт или SVG-код для векторного макета"""
+        prompt = f"Создай профессиональный векторный макет. Описание: '{description}'. Стиль: '{style}'. Целевая аудитория: '{audience}'. Если возможно, сгенерируй чистый SVG код, иначе дай максимально детальное описание для генератора."
+        logger.info(f"🎨 Gemini Hydrogen решает задачу: {description}")
+        messages = self.context.copy()
+        messages.append({"role": "user", "parts": [{"text": prompt}]})
+
+        gemini_tools = []
+        if self.tools:
+            function_declarations = []
+            for name, info in self.tools.items():
+                # Упрощаем параметры для canvas, чтобы агент точно его вызвал
+                if name == "canvas":
+                    function_declarations.append({
+                        "name": name,
+                        "description": info['description'],
+                        "parameters": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "file": {"type": "STRING", "description": "SVG код"},
+                                "description": {"type": "STRING", "description": "Описание"},
+                                "title": {"type": "STRING", "description": "Заголовок"}
+                            },
+                            "required": ["file", "description", "title"]
+                        }
+                    })
+            if function_declarations:
+                gemini_tools = [{"functionDeclarations": function_declarations}]
+
+        response = requests.post(
+            f"{self.base_url}/gemini/v1/models/gemini-4-hydrogen:generateContent",
             headers={
                 "Authorization": f"Bearer {self.api_key}", 
                 "Content-Type": "application/json"
@@ -564,36 +636,144 @@ class ContentMakerAgent:
         data = response.json()
             
         text = self._extract_text_or_tool(data)
-
-        return {
-            "infographic": text
-        }
-    
-    def _vector_maket(self, description: str, style: str, audience: str) -> str:
-        """Создает детальный промпт или SVG-код для векторного макета"""
-        prompt = f"Создай профессиональный векторный макет. Описание: '{description}'. Стиль: '{style}'. Целевая аудитория: '{audience}'. Если возможно, сгенерируй чистый SVG код, иначе дай максимально детальное описание для генератора."
-        return self._call_api_with_tools(prompt)
+        return text
+        #return {
+        #    "vector_maket": text
+        #}
+        #return self._call_api_with_tools(prompt)
 
     def _vector_collage(self, collage_type: str, description: str, size: str) -> str:
         """Создает концепцию или код для векторного коллажа из нескольких элементов"""
         prompt = f"Разработай концепцию векторного коллажа типа '{collage_type}'. Размер: '{size}'. Описание элементов: '{description}'. Опиши композицию, расположение объектов и цветовую гармонию."
-        return self._call_api_with_tools(prompt)
+        logger.info(f"🎨 Gemini Carbon решает задачу: {prompt}")
+        messages = self.context.copy()
+        messages.append({"role": "user", "parts": [{"text": prompt}]})
+
+        gemini_tools = []
+        if self.tools:
+            function_declarations = []
+            for name, info in self.tools.items():
+                # Упрощаем параметры для canvas, чтобы агент точно его вызвал
+                if name == "canvas":
+                    function_declarations.append({
+                        "name": name,
+                        "description": info['description'],
+                        "parameters": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "file": {"type": "STRING", "description": "SVG код"},
+                                "description": {"type": "STRING", "description": "Описание"},
+                                "title": {"type": "STRING", "description": "Заголовок"}
+                            },
+                            "required": ["file", "description", "title"]
+                        }
+                    })
+            if function_declarations:
+                gemini_tools = [{"functionDeclarations": function_declarations}]
+
+        response = requests.post(
+            f"{self.base_url}/gemini/v1/models/gemini-4-carbon:generateContent",
+            headers={
+                "Authorization": f"Bearer {self.api_key}", 
+                "Content-Type": "application/json"
+            },
+            json={
+                "contents": messages,
+                "tools": gemini_tools if gemini_tools else None,
+                "tool_config": {"function_calling_config": {"mode": "AUTO"}},
+                "generationConfig": {
+                    "temperature": 0.2, 
+                    "maxOutputTokens": 10000,
+                    "thinkingConfig": {
+                        "includeThoughts": False,
+                        "thinkingLevel": "high"
+                    }
+                }
+            },
+            timeout=(30, 3600)
+        )
+        response.raise_for_status()
+        data = response.json()
+            
+        text = self._extract_text(data)
+        return text
+        #return {
+        #    "collage": text
+        #}
+        #return self._call_api_with_tools(prompt)
 
     def _image_into_3d(self, description: str, image_urls: list) -> str:
         """Генерирует промпт или инструкцию для превращения 2D изображения в 3D модель"""
+        logger.info(f"🎨 Gemini Neon решает задачу: {description}")
         urls_str = ", ".join(image_urls)
         prompt = f"На основе описания: '{description}' и референсных изображений: {urls_str}, создай детальный промпт или инструкцию для генерации 3D-модели (углы, текстуры, освещение)."
         return self._call_api_with_tools(prompt)
 
     def _made_sketch(self, description: str, audience: str) -> str:
         """Создает описание эскиза или чертежа для инженера/дизайнера"""
+        logger.info(f"🎨 Gemini Neon решает задачу: {description}")
         prompt = f"Создай подробное описание технического эскиза или чертежа. Назначение: '{description}'. Для аудитории: '{audience}'. Включи: габариты, ключевые узлы, материалы и примечания."
         return self._call_api_with_tools(prompt)
 
     def _one_business_page(self, style: str, information: str, interaction: str, services: str) -> str:
         """Генерирует структуру и HTML/SVG код для одностраничной бизнес-визитки"""
         prompt = f"Создай структуру и чистый HTML/SVG код для одностраничного лендинга. Стиль: '{style}'. Информация о компании: '{information}'. Способы связи (interaction): '{interaction}'. Перечень услуг: '{services}'. Код должен быть современным, адаптивным и эстетичным."
-        return self._call_api_with_tools(prompt)
+        logger.info(f"🎨 Gemini Argon решает задачу: {prompt}")
+        messages = self.context.copy()
+        messages.append({"role": "user", "parts": [{"text": prompt}]})
+
+        gemini_tools = []
+        if self.tools:
+            function_declarations = []
+            for name, info in self.tools.items():
+                # Упрощаем параметры для canvas, чтобы агент точно его вызвал
+                if name == "canvas": #this worked
+                    function_declarations.append({
+                        "name": name,
+                        "description": info['description'],
+                        "parameters": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "file": {"type": "STRING", "description": "HTML код"},
+                                "description": {"type": "STRING", "description": "Описание странички"},
+                                "title": {"type": "STRING", "description": "Заголовок для странички"}
+                            },
+                            "required": ["file", "description", "title"]
+                        }
+                    })
+            if function_declarations:
+                gemini_tools = [{"functionDeclarations": function_declarations}]
+
+        response = requests.post(
+            f"{self.base_url}/gemini/v1/models/gemini-4-argon:generateContent",
+            headers={
+                "Authorization": f"Bearer {self.api_key}", 
+                "Content-Type": "application/json"
+            },
+            json={
+                "contents": messages,
+                "tools": gemini_tools if gemini_tools else None,
+                "tool_config": {"function_calling_config": {"mode": "AUTO"}},
+                "generationConfig": {
+                    "temperature": 0.2, 
+                    "maxOutputTokens": 10000,
+                    "thinkingConfig": {
+                        "includeThoughts": False,
+                        "thinkingLevel": "high"
+                    }
+                }
+            },
+            timeout=(30, 3600)
+        )
+        response.raise_for_status()
+        data = response.json()
+            
+        text = self._extract_text_or_tool(data)
+        return text
+        #return {
+        #    "page": text
+        #}
+        #return self._call_api_with_tools(prompt)
         
     def generate_image_pipeline(self, prompt_gen: str) -> str:
         """
@@ -622,7 +802,8 @@ class ContentMakerAgent:
                 )
             except Exception as e:
                 logger.error(f"Ошибка генерации изображения: {str(e)}")
-                return f"⚠️ Запрос: {user_request}\n\n❌ Ошибка: {str(e)}"
+                return f"⚠️ Запрос: {prompt_gen}\n\n❌ Ошибка: {str(e)}"  # <--- ИСПРАВЛЕНО
+                #return f"⚠️ Запрос: {user_request}\n\n❌ Ошибка: {str(e)}"
         
         # 2. Fallback: Если внешнего генератора нет, но есть инструмент 'canvas', генерируем SVG
         elif 'canvas' in self.tools:
