@@ -9,7 +9,7 @@ import re
 logger = logging.getLogger(__name__)
 
 class KieUpscaler(BaseGenerator):
-    """Улучшитель изображений и видео через KIE.ai"""
+    """Улучшитель изображений и видео через KIE.ai, можно увеличить разрешение фото"""
     
     DEFAULT_MODEL = "kie/image-upscale"
     @staticmethod
@@ -38,11 +38,11 @@ class KieUpscaler(BaseGenerator):
         
         input_data = {
             "image_url": image_url.strip(),
-            "upscale_factor": "8"
+            "upscale_factor": "2"
         }
 
         input_data.update({k: v for k, v in kwargs.items() if k not in input_data})
-        logger.info(f"Запрос на редактирование изображения: prompt={prompt[:50]}...")
+        logger.info(f"Запрос на редактирование изображения: url={image_url[:50]}...")
         # Создание задачи
         task_id = self._create_task(self.DEFAULT_MODEL, input_data)
         if not task_id:
@@ -78,6 +78,6 @@ class KieUpscaler(BaseGenerator):
         return {
             "success": True,
             "upscaler_url": first_url,
-            "prompt": prompt,
+            #"prompt": prompt,
             "model": self.DEFAULT_MODEL
         }

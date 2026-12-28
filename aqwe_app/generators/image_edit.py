@@ -9,7 +9,7 @@ import re
 logger = logging.getLogger(__name__)
 
 class ImageEdit(BaseGenerator):
-    """Редактор изображений через KIE.ai"""
+    """Редактор изображений gpt image через KIE.ai, можно редактировать фотографии"""
     
     DEFAULT_MODEL = "gpt-image-2-6/sunburst-image-to-image"
     @staticmethod

@@ -5470,7 +5470,6 @@ class KieUpscalerView(APIView):
         if result.get('success'):
             return Response({
                 'upscaler_url': result['upscaler_url'],
-                'prompt': result['prompt'],
                 'model': result['model']
             })
         else:

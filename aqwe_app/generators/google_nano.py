@@ -9,7 +9,7 @@ import re
 logger = logging.getLogger(__name__)
 
 class GoogleNano(BaseGenerator):
-    """Google nano работа с изображением через KIE.ai"""
+    """Google nano работа с изображением через KIE.ai, можно восстановить фотографию"""
     
     DEFAULT_MODEL = "nano-banana-3"
     @staticmethod
