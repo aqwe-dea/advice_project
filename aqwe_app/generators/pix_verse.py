@@ -25,7 +25,7 @@ class PixVerse(BaseGenerator):
         image3_url: str = "",
         video_url: str = "",
         audio_url: str = "",
-        duration: int = 10,
+        duration: int = 15,
         **kwargs
     ) -> Dict[str, Any]:
         """
