@@ -23,7 +23,7 @@ class WanGen(BaseGenerator):
         reference_image_urls: list,
         reference_audio_urls: list,
         reference_video_urls: list,
-        duration: int = 10,
+        duration: int = 20,
         seed: int = 0,
         **kwargs
     ) -> Dict[str, Any]:

@@ -43,6 +43,7 @@ from aqwe_app.views import MinimaxGenView
 from aqwe_app.views import WanGenView
 from aqwe_app.views import ViduGenView
 from aqwe_app.views import SeedanceGenView
+from aqwe_app.views import MuseGenView
 from aqwe_app.views import GeminittsGenView
 from aqwe_app.views import OmnihumanGenView
 from aqwe_app.views import VolcengineGenView
@@ -136,6 +137,7 @@ urlpatterns = [
     path('wan-gen/', WanGenView.as_view(), name='wan-gen'),
     path('vidu-gen/', ViduGenView.as_view(), name='vidu-gen'),
     path('seedance-gen/', SeedanceGenView.as_view(), name='seedance-gen'),
+    path('muse-gen/', MuseGenView.as_view(), name='muse-gen'),
     path('geminitts-gen/', GeminittsGenView.as_view(), name='geminitts-gen'),
     path('omnihuman-gen/', OmnihumanGenView.as_view(), name='omnihuman-gen'),
     path('volcengine-gen/', VolcengineGenView.as_view(), name='volcengine-gen'),

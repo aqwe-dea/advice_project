@@ -74,6 +74,7 @@ from .generators.minimax_gen import MinimaxGen
 from .generators.wan_gen import WanGen
 from .generators.vidu_gen import ViduGen
 from .generators.seedance_gen import SeedanceGen
+from .generators.muse_gen import MuseGen
 from .generators.geminitts_gen import GeminittsGen
 from .generators.omnihuman_gen import OmnihumanGen
 from .generators.volcengine_gen import VolcengineGen
@@ -5661,8 +5662,8 @@ class PixVerseView(APIView):
         image1_url = request.data.get('image1_url', '').strip()
         image2_url = request.data.get('image2_url', '').strip()
         image3_url = request.data.get('image3_url', '').strip()
-        video_url = request.data.get('video_url', '').strip()
-        audio_url = request.data.get('audio_url', '').strip()
+        #video_url = request.data.get('video_url', '').strip()
+        #audio_url = request.data.get('audio_url', '').strip()
 
         api_key = os.getenv('KIETEST')
         if not api_key:
@@ -5677,14 +5678,57 @@ class PixVerseView(APIView):
             prompt=prompt,
             image1_url=image1_url,
             image2_url=image2_url,
-            image3_url=image3_url,
-            video_url=video_url,
-            audio_url=audio_url
+            image3_url=image3_url
+            #audio_url=audio_url
+            #video_url=video_url
         )
         
         if result.get('success'):
             return Response({
                 'pix_verse_url': result['pix_verse_url'],
+                'prompt': result['prompt'],
+                'model': result['model']
+            })
+        else:
+            return Response(
+                {'error': result.get('error', 'Неизвестная ошибка')},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+class MuseGenView(APIView):
+    """MUSE endpoint editing video"""
+    
+    def post(self, request):
+        prompt = request.data.get('prompt', '').strip()
+        if not prompt:
+            return Response(
+                {'error': 'Prompt обязателен'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        reference_images = request.data.get('reference_images', [])
+        reference_videos = request.data.get('reference_videos', [])
+        reference_audios = request.data.get('reference_audios', [])
+
+        api_key = os.getenv('KIETEST')
+        if not api_key:
+            return Response(
+                {'error': 'API ключ KIE не настроен'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+        
+        generator = MuseGen(api_key=api_key)
+        
+        result = generator.generate(
+            prompt=prompt, 
+            reference_images=reference_images, 
+            reference_videos=reference_videos, 
+            reference_audios=reference_audios
+        )
+        
+        if result.get('success'):
+            return Response({
+                'muse_url': result['muse_url'],
                 'prompt': result['prompt'],
                 'model': result['model']
             })

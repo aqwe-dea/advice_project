@@ -39,6 +39,7 @@ from .views import MinimaxGenView
 from .views import WanGenView
 from .views import ViduGenView
 from .views import SeedanceGenView
+from .views import MuseGenView
 from .views import GeminittsGenView
 from .views import OmnihumanGenView
 from .views import VolcengineGenView
@@ -124,6 +125,7 @@ urlpatterns = [
     path('wan-gen/', WanGenView.as_view(), name='wan-gen'),
     path('vidu-gen/', ViduGenView.as_view(), name='vidu-gen'),
     path('seedance-gen/', SeedanceGenView.as_view(), name='seedance-gen'),
+    path('muse-gen/', MuseGenView.as_view(), name='muse-gen'),
     path('geminitts-gen/', GeminittsGenView.as_view(), name='geminitts-gen'),
     path('omnihuman-gen/', OmnihumanGenView.as_view(), name='omnihuman-gen'),
     path('volcengine-gen/', VolcengineGenView.as_view(), name='volcengine-gen'),

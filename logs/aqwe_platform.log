@@ -9829,3 +9829,54 @@ ERROR 2026-12-30 01:19:50,173 google_nano Задача не выполнена или таймаут
 ERROR 2026-12-30 01:19:50,250 log Internal Server Error: /google-nano/
 INFO 2026-12-30 01:20:09,053 google_nano Запрос на редактирование изображения: prompt=Transform the cats from the reference photo into c...
 INFO 2026-12-30 01:20:11,630 google_nano Задача создана: task_id=bb179af8cf98580a253d205fa24ad5da
+INFO 2026-12-30 04:20:51,527 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-30 04:33:17,852 log Method Not Allowed: /pix-verse/
+INFO 2026-12-30 04:46:11,286 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+ERROR 2026-12-30 04:46:23,743 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-30 04:46:23,809 pix_verse Не удалось создать задачу на рсоздание мультика
+ERROR 2026-12-30 04:46:23,830 log Internal Server Error: /pix-verse/
+INFO 2026-12-30 04:47:22,005 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+ERROR 2026-12-30 04:47:24,790 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-30 04:47:24,796 pix_verse Не удалось создать задачу на рсоздание мультика
+ERROR 2026-12-30 04:47:24,816 log Internal Server Error: /pix-verse/
+INFO 2026-12-30 04:50:04,795 autoreload C:\advice_project\aqwe_app\generators\pix_verse.py changed, reloading.
+INFO 2026-12-30 04:51:19,116 autoreload Watching for file changes with StatReloader
+INFO 2026-12-30 04:53:54,125 autoreload C:\advice_project\aqwe_app\views.py changed, reloading.
+INFO 2026-12-30 04:55:17,931 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-30 05:14:06,920 log Method Not Allowed: /pix-verse/
+INFO 2026-12-30 05:15:41,390 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+ERROR 2026-12-30 05:15:46,722 base Ошибка создания задачи: 'NoneType' object has no attribute 'get'
+ERROR 2026-12-30 05:15:46,786 pix_verse Не удалось создать задачу на рсоздание мультика
+ERROR 2026-12-30 05:15:46,855 log Internal Server Error: /pix-verse/
+INFO 2026-12-30 05:26:28,395 autoreload Watching for file changes with StatReloader
+INFO 2026-12-30 06:07:36,638 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+ERROR 2026-12-30 06:08:01,863 base Ошибка создания задачи: HTTPSConnectionPool(host='api.kie.ai', port=443): Max retries exceeded with url: /api/v1/jobs/createTask (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))
+ERROR 2026-12-30 06:08:01,864 pix_verse Не удалось создать задачу на рсоздание мультика
+ERROR 2026-12-30 06:08:36,876 log Internal Server Error: /pix-verse/
+INFO 2026-12-30 06:15:10,009 autoreload C:\advice_project\aqwe_app\generators\pix_verse.py changed, reloading.
+INFO 2026-12-30 06:23:11,826 autoreload Watching for file changes with StatReloader
+INFO 2026-12-30 06:26:57,415 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+INFO 2026-12-30 06:27:10,292 pix_verse Задача создана: task_id=2e2a9ebf6e94548ae052db1bb7fc0805
+INFO 2026-12-30 06:54:15,032 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+INFO 2026-12-30 06:54:22,779 pix_verse Задача создана: task_id=6bb15312e9ad3a11eecd865dd6ab0f27
+INFO 2026-12-30 07:05:29,491 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+INFO 2026-12-30 07:05:32,687 pix_verse Задача создана: task_id=80de08da3c5787fdf17eb865e38d71a4
+INFO 2026-12-30 07:13:09,254 autoreload C:\advice_project\aqwe_app\generators\pix_verse.py changed, reloading.
+INFO 2026-12-30 07:14:38,918 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-30 07:21:31,531 log Method Not Allowed: /pix-verse/
+INFO 2026-12-30 07:22:47,040 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+INFO 2026-12-30 07:22:50,509 pix_verse Задача создана: task_id=1e505e0e52f700543b6ee4ae844f3d10
+INFO 2026-12-30 07:40:11,610 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-30 07:51:35,596 log Method Not Allowed: /pix-verse/
+INFO 2026-12-30 07:52:30,187 pix_verse Запрос мультика: prompt=Create a video based on the following scene descri...
+INFO 2026-12-30 07:52:36,878 pix_verse Задача создана: task_id=0e9c65912920b2644ad3cb679c7523f2
+INFO 2026-12-31 01:19:41,775 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-31 01:23:20,245 log Method Not Allowed: /wan-gen/
+INFO 2026-12-31 01:30:02,274 wan_gen Запрос видео: prompt=Create a video based on the following scene descri...
+INFO 2026-12-31 01:30:14,566 wan_gen Задача создана: task_id=abb609149f87942090f1a81d66fd0f91
+INFO 2026-12-31 02:31:12,249 wan_gen Запрос видео: prompt=Create a video based on the following descriptions...
+INFO 2026-12-31 02:31:17,315 wan_gen Задача создана: task_id=9c449d010d231fdb97bc129f417e7c72
+INFO 2026-12-31 03:32:56,009 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-31 03:42:26,376 log Method Not Allowed: /muse-gen/
+INFO 2026-12-31 03:43:45,803 muse_gen Запрос на создание видео: prompt=Create a video based on the following scene descri...
+INFO 2026-12-31 03:43:54,055 muse_gen Задача создана: task_id=c908cb85b522f8e2f6da0c1d97cb5cef

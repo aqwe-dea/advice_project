@@ -23,9 +23,9 @@ class PixVerse(BaseGenerator):
         image1_url: str = "",
         image2_url: str = "",
         image3_url: str = "",
-        video_url: str = "",
-        audio_url: str = "",
-        duration: int = 15,
+        #video_url: str = "",
+        #audio_url: str = "",
+        duration: int = 60,
         **kwargs
     ) -> Dict[str, Any]:
         """
@@ -57,18 +57,18 @@ class PixVerse(BaseGenerator):
                     "ref_name": "image3"
                 }
             ],
-            "video_references": [
-                {
-                    "video_url": video_url.strip(),
-                    "ref_name": "video"
-                }
-            ],
-            "audio_references": [
-                {
-                    "audio_url": audio_url.strip(),
-                    "ref_name": "audio"
-                }
-            ],
+            #"video_references": [
+            #    {
+            #        "video_url": video_url.strip(),
+            #        "ref_name": "video"
+            #    }
+            #],
+            #"audio_references": [
+            #    {
+            #        "audio_url": audio_url.strip(),
+            #        "ref_name": "audio"
+            #    }
+            #],
             "prompt": prompt.strip(),
             "duration": duration,
             "quality": "480p",
